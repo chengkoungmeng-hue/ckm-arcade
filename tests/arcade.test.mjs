@@ -142,8 +142,10 @@ test('arcade data files stay self-hosted: no trackers or external resources', ()
         }
       }
       if (['.html', '.htm', '.css'].includes(extname(file).toLowerCase())) {
+        // Canonical links point at the page's own production URL and fetch nothing.
+        const resourceText = text.replace(/<link\s+rel="canonical"[^>]*>/gi, '');
         for (const pattern of EXTERNAL_RESOURCE_PATTERNS) {
-          if (pattern.test(text)) failures.push(`${rel}: external resource ${pattern}`);
+          if (pattern.test(resourceText)) failures.push(`${rel}: external resource ${pattern}`);
         }
       }
     }
@@ -330,7 +332,7 @@ test('Math Lab generator produces valid questions for every topic', () => {
 
 test('Math Lab page is self-contained and uses original content only', () => {
   const dir = join(publicDir, 'math-sims');
-  assert.deepEqual(readdirSync(dir).sort(), ['LICENSE.txt', 'NOTICE.txt', 'index.html']);
+  assert.deepEqual(readdirSync(dir).sort(), ['LICENSE.txt', 'NOTICE.txt', 'index.html', 'og-image.png']);
   const html = readFileSync(join(dir, 'index.html'), 'utf8');
   assert.match(html, /href="\/css\/arcade\.css"/);
   assert.match(html, /href="\/css\/math-sims\.css"/);
@@ -341,7 +343,8 @@ test('Math Lab page is self-contained and uses original content only', () => {
   assert.doesNotMatch(html, /<style\b/i);
   assert.doesNotMatch(html, /\sstyle\s*=/i);
   assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/i);
-  for (const pattern of EXTERNAL_RESOURCE_PATTERNS) assert.doesNotMatch(html, pattern);
+  const resourceHtml = html.replace(/<link\s+rel="canonical"[^>]*>/gi, '');
+  for (const pattern of EXTERNAL_RESOURCE_PATTERNS) assert.doesNotMatch(resourceHtml, pattern);
   for (const rel of ['js/math-lab.js', 'js/math-lab-data.js', 'js/math-lab-generator.js']) {
     const text = readFileSync(join(publicDir, rel), 'utf8');
     assert.doesNotMatch(text, /phet|google-analytics|https?:\/\//i, `${rel} should not reference external services`);
@@ -351,6 +354,86 @@ test('Math Lab page is self-contained and uses original content only', () => {
   const hub = readFileSync(join(publicDir, 'index.html'), 'utf8');
   assert.match(hub, /href="\/math-sims\/"/);
   assert.match(hub, /Math Lab/);
+});
+
+test('SEO files, social cards and favicon fallbacks are complete', () => {
+  const sitemap = readFileSync(join(publicDir, 'sitemap.xml'), 'utf8');
+  assert.match(sitemap, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.ok(locs.length >= 20, `expected at least 20 sitemap URLs, got ${locs.length}`);
+  assert.equal(new Set(locs).size, locs.length, 'sitemap must not repeat URLs');
+  for (const loc of locs) {
+    assert.match(loc, /^https:\/\/game\.ckmkh\.com\//);
+    const rel = loc.replace('https://game.ckmkh.com', '');
+    const target = rel.endsWith('/') ? join(publicDir, rel, 'index.html') : join(publicDir, rel);
+    assert.ok(existsSync(target), `sitemap URL has no file: ${loc}`);
+    assert.ok(!rel.endsWith('/index.html'), `sitemap should use directory URLs, not index.html: ${loc}`);
+  }
+  for (const required of [
+    'https://game.ckmkh.com/',
+    'https://game.ckmkh.com/wordcore/',
+    'https://game.ckmkh.com/math-sims/',
+    'https://game.ckmkh.com/games/storm-passage/',
+    'https://game.ckmkh.com/games/blockly-games/en/',
+  ]) {
+    assert.ok(locs.includes(required), `sitemap missing ${required}`);
+  }
+  for (const game of GAMES) {
+    if (game.homegrown) continue;
+    const expected = game.id === 'blockly-games'
+      ? 'https://game.ckmkh.com/games/blockly-games/en/'
+      : `https://game.ckmkh.com${game.path}`;
+    assert.ok(locs.includes(expected), `sitemap missing game ${expected}`);
+  }
+  const robots = readFileSync(join(publicDir, 'robots.txt'), 'utf8');
+  assert.match(robots, /User-agent: \*/);
+  assert.match(robots, /Allow: \//);
+  assert.match(robots, /Disallow: \/api\//);
+  assert.match(robots, /Sitemap: https:\/\/game\.ckmkh\.com\/sitemap\.xml/);
+  for (const [rel, w, h] of [
+    ['og-image.png', 1200, 630],
+    ['wordcore/og-image.png', 1200, 630],
+    ['math-sims/og-image.png', 1200, 630],
+    ['apple-touch-icon.png', 180, 180],
+    ['favicon-32x32.png', 32, 32],
+    ['favicon-16x16.png', 16, 16],
+  ]) {
+    const buf = readFileSync(join(publicDir, rel));
+    assert.equal(buf.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', `${rel} should be a PNG`);
+    assert.equal(buf.readUInt32BE(16), w, `${rel} width`);
+    assert.equal(buf.readUInt32BE(20), h, `${rel} height`);
+  }
+  assert.ok(existsSync(join(publicDir, 'favicon.ico')), 'missing favicon.ico');
+  assert.ok(existsSync(join(publicDir, 'favicon.svg')), 'missing favicon.svg');
+  const mainPages = [
+    ['index.html', 'https://game.ckmkh.com/', 'https://game.ckmkh.com/og-image.png'],
+    ['wordcore/index.html', 'https://game.ckmkh.com/wordcore/', 'https://game.ckmkh.com/wordcore/og-image.png'],
+    ['math-sims/index.html', 'https://game.ckmkh.com/math-sims/', 'https://game.ckmkh.com/math-sims/og-image.png'],
+  ];
+  for (const [rel, url, image] of mainPages) {
+    const html = readFileSync(join(publicDir, rel), 'utf8');
+    assert.ok(html.includes(`<link rel="canonical" href="${url}">`), `${rel} canonical`);
+    assert.ok(html.includes(`<meta property="og:url" content="${url}">`), `${rel} og:url`);
+    assert.ok(html.includes(`<meta property="og:image" content="${image}">`), `${rel} og:image`);
+    assert.ok(html.includes('<meta property="og:image:width" content="1200">'), `${rel} og:image:width`);
+    assert.ok(html.includes('<meta property="og:image:height" content="630">'), `${rel} og:image:height`);
+    assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'), `${rel} twitter:card`);
+    assert.ok(html.includes('<link rel="icon" href="/favicon.ico" sizes="any">'), `${rel} favicon.ico`);
+    assert.ok(html.includes('<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'), `${rel} apple-touch-icon`);
+    assert.ok(html.includes('<link rel="icon" type="image/svg+xml" href="/favicon.svg">'), `${rel} favicon.svg`);
+  }
+  for (const game of GAMES) {
+    if (game.homegrown) continue;
+    const entry = game.id === 'blockly-games'
+      ? join(gamesDir, game.id, 'en', 'index.html')
+      : join(gamesDir, game.id, 'index.html');
+    const html = readFileSync(entry, 'utf8');
+    assert.match(html, /<meta[^>]+name=["']?description["']?/i, `${game.id} should declare meta description`);
+    assert.match(html, /<link rel="canonical" href="https:\/\/game\.ckmkh\.com\/games\//, `${game.id} should declare a canonical game URL`);
+    assert.match(html, /<meta\s+property="og:title"\s+content="[^"]+"\s*\/?>/, `${game.id} should declare og:title`);
+    assert.match(html, /<meta\s+property="og:image"\s+content="https:\/\/game\.ckmkh\.com\/og-image\.png"\s*\/?>/, `${game.id} should declare og:image`);
+    assert.match(html, /<meta\s+name="twitter:card"\s+content="summary_large_image"\s*\/?>/, `${game.id} should declare twitter:card`);
+  }
 });
 
 test('every game page links back to the arcade', () => {

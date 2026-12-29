@@ -39,7 +39,7 @@ All games work offline from the same origin with no external requests at runtime
 - Pure static **HTML/CSS/ES modules** — no framework or runtime npm dependencies
 - **Cloudflare Worker** (`src/worker.js`) serving assets and optional `/api/leaderboard` with **D1**
 - Local dev server (`scripts/dev-server.mjs`) that mirrors Cloudflare `_headers`/CSP and directory index behaviour
-- Tests with Node's built-in test runner: `npm test` (**34 tests** covering game engine, save codes, worker/leaderboard, arcade catalogue, CSP headers, Math Lab data/generator and regression checks)
+- Tests with Node's built-in test runner: `npm test` (**35 tests** covering game engine, save codes, worker/leaderboard, arcade catalogue, CSP headers, SEO files/social cards, Math Lab data/generator and regression checks)
 
 ## Project layout
 
@@ -54,6 +54,9 @@ All games work offline from the same origin with no external requests at runtime
 | `public/css/arcade-back.css`, `public/js/arcade-back.js` | Shared back-to-arcade link (floating pill or inline header mount) |
 | `public/assets/fonts/` | Self-hosted shared fonts and OFL license texts |
 | `public/_headers` | Global security headers/CSP plus per-game exceptions |
+| `public/sitemap.xml`, `public/robots.txt` | Search-engine sitemap (all entry pages) and crawl rules |
+| `public/og-image.png`, `public/wordcore/og-image.png`, `public/math-sims/og-image.png` | 1200x630 Open Graph / Twitter card images |
+| `public/favicon.svg`, `public/favicon.ico`, `public/favicon-*.png`, `public/apple-touch-icon.png` | Favicon with PNG/ICO/apple-touch-icon fallbacks |
 | `src/worker.js`, `migrations/`, `wrangler.jsonc` | Cloudflare Worker, D1 schema and deployment config |
 | `scripts/`, `tests/` | Local server, headers parser and test suite |
 

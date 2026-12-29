@@ -1,0 +1,6 @@
+# CKM Arcade - https://game.ckmkh.com/
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://game.ckmkh.com/sitemap.xml
