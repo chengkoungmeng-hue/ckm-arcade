@@ -217,12 +217,14 @@ test('headers: games get a relaxed per-path CSP, WORDCORE keeps the strict one',
 
   assert.match(gameCsp, /base-uri 'self'/, 'games with <base href> need same-origin base-uri');
 
-  const blocklyDocs = resolveHeaders(rules, '/games/blockly-games/en/pond/docs.html');
-  assert.equal(blocklyDocs.get('x-frame-options')?.value, 'SAMEORIGIN', 'Pond documentation iframe needs same-origin framing');
-  const blocklyDocsCsp = blocklyDocs.get('content-security-policy')?.value || '';
-  assert.match(blocklyDocsCsp, /frame-ancestors 'self'/);
-  assert.doesNotMatch(blocklyDocsCsp, /frame-ancestors 'none'/);
-  assert.equal((blocklyDocsCsp.match(/default-src/g) || []).length, 1);
+  for (const docsPath of ['/games/blockly-games/en/pond/docs.html', '/games/blockly-games/en/pond/docs']) {
+    const blocklyDocs = resolveHeaders(rules, docsPath);
+    assert.equal(blocklyDocs.get('x-frame-options')?.value, 'SAMEORIGIN', `Pond documentation iframe needs same-origin framing (${docsPath})`);
+    const blocklyDocsCsp = blocklyDocs.get('content-security-policy')?.value || '';
+    assert.match(blocklyDocsCsp, /frame-ancestors 'self'/);
+    assert.doesNotMatch(blocklyDocsCsp, /frame-ancestors 'none'/);
+    assert.equal((blocklyDocsCsp.match(/default-src/g) || []).length, 1);
+  }
   const blocklyGame = resolveHeaders(rules, '/games/blockly-games/en/pond-duck.html');
   assert.equal(blocklyGame.get('x-frame-options')?.value, 'DENY');
   assert.match(blocklyGame.get('content-security-policy')?.value || '', /frame-ancestors 'none'/);
