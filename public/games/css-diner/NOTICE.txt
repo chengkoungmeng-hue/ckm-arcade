@@ -1,0 +1,11 @@
+CSS Diner - CKM Arcade notice
+
+Source: https://github.com/flukeout/css-diner (develop branch)
+Version: 566aaa0
+License: MPL-2.0 (see LICENSE)
+
+Changes made for CKM Arcade (game.ckmkh.com):
+- Removed Google Analytics and OG metadata and rendered external credit links as plain text; turned the leftover sendEvent() analytics call into a no-op so progress saves without a "ga is not defined" error.
+- Self-hosted Exo 2 and Satisfy fonts (fonts/, SIL OFL 1.1) instead of loading Google Fonts.
+- Removed the cdnjs fallback loader from jquery.mCustomScrollbar and added a self-hosted jquery.mousewheel 3.1.13 (MIT) copy.
+- Added the shared CKM Arcade back-link script.

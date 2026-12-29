@@ -1,0 +1,13 @@
+kdtype - CKM Arcade notice
+
+Source: https://github.com/steveruizok/kdtype
+Version: 13f92cf
+License: MIT (see LICENSE)
+
+Changes made for CKM Arcade (game.ckmkh.com):
+- Built with Vite using a relative asset base so the game works under /games/kdtype/.
+- Replaced the Google Fonts @import for Itim with a self-hosted copy in fonts/ (SIL OFL 1.1).
+- Handle letter keys during the word_transitioning_in state so fast typists are not ignored (patched the built state machine).
+- Catch rejected play() promises in the sound effect player to avoid AbortError on rapid key presses.
+- Expanded the word pool: each round now mixes the original three-letter words with 170 curated four-to-eight letter English words (CKM_FUN_WORDS) instead of only calling getWords(3); added a smaller font-size media query for long words on narrow windows.
+- Added the shared CKM Arcade back-link script.

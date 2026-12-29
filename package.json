@@ -1,0 +1,14 @@
+{
+  "name": "ckm-arcade",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/game.test.mjs tests/worker.test.mjs tests/arcade.test.mjs",
+    "dev": "node scripts/dev-server.mjs",
+    "worker:dev": "wrangler dev",
+    "deploy:dry": "wrangler deploy --dry-run",
+    "deploy": "wrangler deploy"
+  },
+  "description": "CKM Arcade - free browser games hub with WORDCORE, CKM Math Lab and 19 self-hosted open-source games"
+}

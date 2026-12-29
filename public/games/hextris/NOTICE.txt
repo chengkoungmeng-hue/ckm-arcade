@@ -1,0 +1,18 @@
+Hextris - CKM Arcade notice
+
+Source: https://github.com/Hextris/hextris (gh-pages branch)
+Version: 3f4847d
+License: GPL-3.0 (see LICENSE.md)
+
+Changes made for CKM Arcade (game.ckmkh.com):
+- Removed Google AdSense, Google Analytics (index.html and js/initialization.js), social share buttons and app-store badges.
+- Removed the hextris.io tracking script loader from js/main.js and plain-texted author credits.
+- Removed the leftover score beacon ($.get to a hard-coded IP) on game over in js/main.js.
+- Removed app-store / hextris.io promotional links from the pause overlay in js/view.js.
+- Removed the Google Fonts stylesheet and social/OG metadata.
+- Replaced the deprecated window unload handler with pagehide so state saving works under current browser permissions policies.
+- Restored an empty #buttonCont layout anchor required by the HUD positioning code after removing the social buttons.
+- The vendored jsonfn library restores saved state functions with new Function, so this path has a dedicated CSP with unsafe-eval.
+- Moved the shared CKM Arcade back link to the top-right so it does not cover the paused-game Restart button in the bottom-left.
+- Added the shared CKM Arcade back-link script.
+- This is a modified GPL-3.0 work. The unminified game source in js/ is available here; upstream source is linked above.

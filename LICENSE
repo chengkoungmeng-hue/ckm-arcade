@@ -1,0 +1,29 @@
+CKM ORIGINAL LICENSE
+
+Copyright (c) 2026 CKM (ckmkh.com). All rights reserved.
+
+This license applies to the original CKM materials in this repository: the
+CKM Arcade hub, WORDCORE, CKM Math Lab, the Cloudflare Worker, tests and
+CKM-authored documentation. These materials are proprietary works owned by
+CKM and are not open source.
+
+Limited permission
+CKM grants you a personal, non-exclusive, non-transferable, revocable
+license to access and play the original CKM games on websites owned and
+operated by CKM, including ckmkh.com and its subdomains (for example
+https://game.ckmkh.com), at home or in a classroom. Teachers may project
+CKM Math Lab in class and use its answer key. You may share a link to the
+games and WORDCORE save codes with other players.
+
+Restrictions
+Without prior written permission from CKM, you may not copy, modify,
+adapt, translate, reverse engineer, decompile, distribute, publish,
+sublicense, sell, rent, host or create derivative works from the original
+CKM materials, or use them for any commercial purpose. Do not remove or
+alter this license, the NOTICE files or the credits.
+
+Third-party components
+Third-party open-source games in public/games/<id>/ and third-party font
+software remain under their own licenses; see NOTICE.md and each game's
+LICENSE and NOTICE.txt files. Those licenses apply only to their respective
+components.

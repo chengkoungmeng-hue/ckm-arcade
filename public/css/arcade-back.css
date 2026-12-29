@@ -1,0 +1,94 @@
+/* Shared "back to arcade" pill injected into self-hosted games. */
+
+.arcade-back {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 2147483000;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(137, 166, 255, 0.42);
+  background: rgba(7, 13, 31, 0.86);
+  color: #eef3ff;
+  font: 600 11px/1 'Chakra Petch', 'Segoe UI', Tahoma, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  opacity: 0.8;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+
+.arcade-back:hover,
+.arcade-back:focus-visible {
+  opacity: 1;
+  border-color: #4de3ff;
+  color: #ffffff;
+  outline: none;
+}
+
+.arcade-back svg {
+  flex: none;
+}
+
+/* Keep the floating link clear of games with bottom-left controls. */
+.arcade-game-marble-machine #play.on ~ .arcade-back {
+  bottom: 76px;
+}
+
+.arcade-game-hextris .arcade-back {
+  top: 14px;
+  right: 14px;
+  left: auto;
+  bottom: auto;
+}
+
+.arcade-game-blockly-games .arcade-back {
+  bottom: 78px;
+}
+
+/* Pages with a scrolling layout or desktop shell mount the link in normal flow
+   (inside their header) instead of floating it over content. */
+.arcade-back-inline {
+  position: static;
+  left: auto;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  opacity: 1;
+  box-shadow: none;
+}
+
+.arcade-game-darwins-garage .masthead__tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arcade-game-darwins-garage .arcade-back-inline {
+  padding: 9px 12px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.arcade-game-elevator-saga .arcade-back-inline {
+  float: left;
+  display: inline-flex;
+  margin: 15px 14px 0 0;
+  padding: 8px 12px;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+.arcade-game-tensorflow-playground .arcade-back-inline {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 8px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}

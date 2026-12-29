@@ -1,0 +1,184 @@
+{
+  "BLOCKS": {
+    "EVENTS": "Events",
+    "CONDITIONS": "Conditions",
+    "ACTIONS": "Actions",
+    "POSITIONS": "Positions",
+    "VALUES": "Values",
+    "ADVANCED": "Advanced",
+    "MY_ACTIONS": "My actions",
+    "WHEN_HAVE_BALL": "When I have the ball %1 %2",
+    "WHEN_TEAMMATE_HAS_BALL": "When a teammate has the ball %1 %2",
+    "WHEN_OPPONENT_HAS_BALL": "When an opponent has the ball %1 %2",
+    "WHEN_NOONE_HAS_BALL": "When no one has the ball %1 %2",
+    "CUSTOM_IF": "if %1 then %2 else %3",
+    "I_AM_CLOSEST_TO": "I am closest to %1",
+    "ROLE_AND_SIDE": "%1 is %2 on the %3 side %4",
+    "ATTACKER": "attacker",
+    "DEFENDER": "defender",
+    "ALL": "all",
+    "RIGHT": "right",
+    "LEFT": "left",
+    "PLACE_COL_LINE": "%1 is in col %2 and line %3 %4",
+    "ENERGY_OF": "energy of %1",
+    "DISTANCE_BETWEEN": "distance between %1 and %2",
+    "SHOOT_TO": "kick towards %1",
+    "GO_TO": "run to %1",
+    "SPRINT_TO": "sprint to %1",
+    "CALL_FOR_BALL": "call for the ball %1",
+    "PLAYER": "%1 %2 role %3 side %4 %5 %6 %7",
+    "TEAMMATE": "teammate",
+    "OPPONENT": "opponent",
+    "NEAR": "near",
+    "FAR": "far from",
+    "MYSELF": "myself %1",
+    "BALL": "ball %1",
+    "OPPONENTS_GOAL": "opponents goal",
+    "OUR_GOAL": "our goal",
+    "MY_TARGET_POSITION": "my target position %1",
+    "MIDDLE_BETWEEN": "middle between %1 and %2",
+    "ELAPSED_TIME": "elapsed time %1",
+    "LEADING_TEAM": "%1 is leading %2",
+    "LEADING_TEAM_OWN": "our team",
+    "LEADING_TEAM_OPP": "the opposing team",
+    "LEADING_TEAM_NONE": "nobody",
+    "PROCEDURES_DEFNORETURN_TITLE": "Define",
+    "PROCEDURES_DEFNORETURN_PROCEDURE": "new action",
+    "UNNAMED_KEY": "new action",
+    "LOGIC_OPERATION_TOOLTIP_AND": "",
+    "LOGIC_OPERATION_TOOLTIP_OR": "",
+    "LOGIC_NEGATE_TOOLTIP": "",
+    "MATH_ARITHMETIC_TOOLTIP_ADD": "",
+  	"MATH_ARITHMETIC_TOOLTIP_MINUS": "",
+  	"MATH_ARITHMETIC_TOOLTIP_MULTIPLY": "",
+	  "MATH_ARITHMETIC_TOOLTIP_DIVIDE": "",
+  	"MATH_ARITHMETIC_TOOLTIP_POWER": "",
+    "PROCEDURES_DEFNORETURN_TOOLTIP": "",
+    "PROCEDURES_CALLNORETURN_TOOLTIP": ""
+  },
+  "GLOBAL": {
+    "OK": "Ok",
+    "CANCEL": "Cancel",
+    "ERROR": "Error",
+    "WARNING": "Warning",
+    "SORRY": "Sorry..."
+  },
+  "UPDATE": {
+    "MESSAGE": "A new version is available!<br><br>Do you want to load it now?"
+  },
+  "HOME": {
+    "MOTTO": "Explore coding with football!",
+    "BUTTON_PLAY_OFFLINE": "Play against computer",
+    "BUTTON_PLAY_ONLINE": "Play online!",
+    "BUTTON_HOW_TO": "How do we play?",
+    "BUTTON_ABOUT": "Find out more",
+    "CONNECTION_WARNING": "You must be connected to Internet to play online!",
+    "STRONG_ENOUGH_WARNING": "You must first beat at least 3 computer teams before playing online!"
+  },
+  "HOW_TO": {
+    "TITLE": "How do we play?",
+    "GOAL": "SuperCodingBall is a football game where all the players are stupid and it's up to you to tell them what to do!",
+    "RULES": "The rules of the game are very simple: <ul> <li> The ball cannot go out of the field </li><li> There is no offside </li> <li> A player's energy starts at 100 and decreases when sprinting or being pushed</li><li>A player with no energy falls and loses the ball! </li> </ul>",
+    "BLOCK": "To define your strategy, you will tell your players <strong> at all times </strong> what action to take.<br>For example, if you want your players to shoot to the goal as soon as they have the ball, you have to choose: <br>",
+    "PARAMETER": "You can change the parameters of some blocks.<br>For example, by changing the pink block above, you can tell your players to make a pass to their closest teammate, as soon as they have the ball: <br>",
+    "CONDITION": "Finally you can also add conditions to improve your strategies!<br>For example, you can choose one of the two actions above, depending on the distance to the opponents goal: <br>",
+    "DISCOVER": "It's up to you to play now and discover the rest!",
+    "DEMO": "You can also analyze a complete strategy by clicking here"
+  },
+  "HOW_TO_DEMO": {
+    "TITLE": "Strategy example",
+    "OPP_HAS_BALL": "When an opponent has the ball,\nall players run to the ball\nto get it",
+    "OWN_HAS_BALL": "When a teammate has the ball,\nthe other players return to their positions\n(front for attackers,\nrear for defenders)",
+    "NOONE_HAS_BALL": "When no one has the ball,\nonly the closest player will get it.\nThe others stay at their positions",
+    "CONDITION_NEAR": "For that, we use this condition",
+    "BALL_MINE": "When one of our players has the ball,\nwe want to know if he is close to an opponent...",
+    "CONDITION_COMPARISON": "For that we use a condition to compare...",
+    "PARAM_DISTANCE": "His distance from the nearest opponent...",
+    "PARAM_VALUE": "And the value 50",
+    "TEAMMATE": "In case of danger, we make a pass\nto the teammate closest to the goal",
+    "RUN_TOWARDS_GOAL": "Otherwise we run towards the opposing goal"
+  },
+  "ABOUT": {
+    "TITLE": "Find out more",
+    "IDEA": "The idea of SuperCodingBall is to show you some coding concepts (instructions, parameters, events and conditions) without getting worked up\u00A0\uD83D\uDE05",
+    "SCRATCH": "If you liked it and want to discover more things in programming, go quickly to <a href=\"https://scratch.mit.edu\">Scratch</a>.<br>It's an incredible website that lets you create your own stories/games with blocks of code!",
+    "BLOCKLY": "In SuperCodingBall, you can manipulate blocks like in Scratch thanks to <a href=\"https://www.blockly.com\">Blockly</a>!",
+    "OPENSOURCE": "SuperCodingBall is an Open Source project, find the <a href=\"https://github.com/Orange-OpenSource/super-coding-ball\">source code on GitHub</a>.",
+    "LEGAL": "Read the <a href='/legal'>legal notice</a>, the <a href='/terms'>general conditions of use</a> and the <a href='/privacy'>privacy notice</a>.",
+    "CONTACT": "Contact:"
+  },
+  "LEGAL": {
+    "TITLE": "Legal notice",
+    "OPENSOURCE_TITLE": "Third party software"
+  },
+  "PRIVACY": {
+    "TITLE": "Privacy notice",
+    "DISABLE_TRACKING": "Disable anonymous tracking"
+  },
+  "TERMS": {
+    "TITLE": "General Conditions of Use of the SuperCodingBall Service"
+  },
+  "OFFLINE": {
+    "TITLE": "Play against computer",
+    "STRATEGY": "Opponent's strategy",
+    "STRATEGIES": {
+      "DO-NOTHING": "They do nothing!",
+      "1PLAYER-ONLY": "Only one player moves",
+      "ALL-DEFENDERS": "All players in defense",
+      "DEFENDERS-PASS-TO-ATTACKERS": "Defenders intercept and send to attackers",
+      "ONLY-PASSES": "They only pass and shoot",
+      "3ATTACKERS": "3 attackers",
+      "COLUMN": "All players in central column",
+      "SPRINTERS": "They sprint to get the ball"
+    }
+  },
+  "ONLINE": {
+    "TITLE": "Play online",
+    "CONNECT_GUEST": "Connect as a guest",
+    "GUEST_WARNING": "If you connect as a guest, you will be able to play like the others, but you will not have your profile picture.<br><br>You will not be able to find your account on another device, and if you log out, your ranking will be lost!",
+    "CONNECT_WITH_FACEBOOK": "Connect with Facebook",
+    "CONNECT_WITH_GOOGLE": "Connect with Google",
+    "PERSONAL_RANK": "Your current ranking:",
+    "RANKING": "Last 15 days ranking",
+    "OPP_POINTS": "pts",
+    "RANKING_POPUP": {
+      "TITLE": "Information about ranking",
+      "CONTENT": "The ranking shows the players connected in the last 15 days.<br><br>Every day, you can play against every opponent and score:<br>{{won}} 2 points for a win,<br>{{draw}} 1 point for a draw,<br>{{lost}} 0 point for a loss.<br><br>(you can replay games to improve your score).<br><br>If you give up a game in progress, it is considered lost!"
+    },
+    "REPLAY": {
+      "HEADER": "You already played that game today ",
+      "LOST": "(you lost).",
+      "DRAW": "(draw).",
+      "WON": "(you won).",
+      "IMPROVE": "You try to improve your score?",
+      "RISK": "You take the risk of playing again?"
+    },
+    "DISCONNECT_GUEST": "If you logout, you will lose your guest account!",
+    "DISCONNECT_OTHER": "Logout if you want to use another account",
+    "NICKNAME_LIMIT": "20 characters max",
+    "CHANGE_NICKNAME": "Change my nickname",
+    "DISCONNECT_ACCOUNT": "Logout",
+    "SYNC_TEXT": "Your blocks are exported automatically every time you start an online game.",
+    "DOWNLOAD_TEXT": "If you want to import your blocks (for example if you have modified your strategy on another device), click here:",
+    "DELETE_ACCOUNT": "Delete my account permanently",
+    "DELETE_MODAL": "Are you sure you want to delete your account??"
+  },
+  "BLOCKLY": {
+    "FIELD_POPUP": {
+      "TITLE": "Field overview with target position of each player"
+    },
+    "DELETE_WARNING": "You really want to delete all your blocks!?",
+    "SELF_DEFINED_ACTION": "You can't put <strong>{{value}}</strong> in its own definition!"
+  },
+  "GAME": {
+    "MIN": "min",
+    "STOP_MODAL": "Do you want to stop this game?",
+    "KICK_OFF": "Let's go!",
+    "CLICK_ANYWHERE": "(click anywhere)",
+    "HALF_TIME": "Half-time",
+    "GOAL": "Goal!",
+    "YOU_WON": "You won!!!",
+    "DRAW": "Draw!",
+    "YOU_LOST": "You lost\u00A0\uD83D\uDE2C"
+  }
+}

@@ -1,0 +1,26 @@
+CKM ORIGINAL LICENSE
+
+Copyright (c) 2026 CKM (ckmkh.com). All rights reserved.
+
+WORDCORE is proprietary software and copyrighted content owned by CKM.
+It is not open source.
+
+Limited permission to play
+CKM grants you a personal, non-exclusive, non-transferable, revocable
+license to access and play WORDCORE on websites owned and operated by
+CKM, including ckmkh.com and its subdomains (for example
+https://game.ckmkh.com), at home or in a classroom. You may share a link
+to the game and its save codes (WC1-...) with other players.
+
+Restrictions
+Without prior written permission from CKM, you may not copy, modify,
+adapt, translate, reverse engineer, decompile, distribute, publish,
+sublicense, sell, rent, host or create derivative works from the game,
+its source code or its assets, or use them for any commercial purpose.
+You may not remove or alter this license, NOTICE.txt or the game's
+credits.
+
+Third-party components
+Self-hosted font software is listed in NOTICE.txt and remains licensed
+under the SIL Open Font License 1.1. Other third-party components, if
+any, remain under their own licenses.

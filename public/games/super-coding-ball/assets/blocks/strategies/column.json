@@ -1,0 +1,566 @@
+{
+  "blocks": {
+   "languageVersion": 0,
+   "blocks": [
+    {
+     "type": "event_ball_mine",
+     "id": "3XD`Cm{M3)UnQ}k6(D4l",
+     "x": -679,
+     "y": -70,
+     "inputs": {
+      "DO": {
+       "block": {
+        "type": "custom_if",
+        "id": "Nro|}j_$sWy~b0f!HG.0",
+        "inputs": {
+         "IF": {
+          "block": {
+           "type": "custom_compare",
+           "id": "jh}jTFgJ4l:P(_Yj25}l",
+           "fields": {
+            "INEQUALITY": "LOWER"
+           },
+           "inputs": {
+            "LEFT": {
+             "block": {
+              "type": "distance",
+              "id": "vY@WKK%h_lN1F#3yN-bU",
+              "inputs": {
+               "FROM": {
+                "shadow": {
+                 "type": "myself",
+                 "id": "j,=4v%!h}GY0:hz,S9k;"
+                }
+               },
+               "TO": {
+                "shadow": {
+                 "type": "goal",
+                 "id": "JbdJ6#x:3-*Gs`h:/AyE",
+                 "fields": {
+                  "GOAL_TYPE": "GOAL_OPP"
+                 }
+                }
+               }
+              }
+             }
+            },
+            "RIGHT": {
+             "shadow": {
+              "type": "math_number",
+              "id": "g_t*C!troDXwXa;U_qUa",
+              "fields": {
+               "NUM": 150
+              }
+             }
+            }
+           }
+          }
+         },
+         "THEN": {
+          "block": {
+           "type": "shoot",
+           "id": "]26Pq)DKKROudL~i9CT/",
+           "inputs": {
+            "NAME": {
+             "shadow": {
+              "type": "goal",
+              "id": "]LMfky1WHgsTyCPm@Nw/",
+              "fields": {
+               "GOAL_TYPE": "GOAL_OPP"
+              }
+             }
+            }
+           }
+          }
+         },
+         "ELSE": {
+          "block": {
+           "type": "custom_if",
+           "id": "x/snuodbqV4gq/}BeE-0",
+           "inputs": {
+            "IF": {
+             "block": {
+              "type": "custom_compare",
+              "id": "kU`4hH0+$qLSp!X|vIz0",
+              "fields": {
+               "INEQUALITY": "LOWER"
+              },
+              "inputs": {
+               "LEFT": {
+                "block": {
+                 "type": "distance",
+                 "id": "@]`YZclhb7,s61?dQ%e}",
+                 "inputs": {
+                  "FROM": {
+                   "shadow": {
+                    "type": "myself",
+                    "id": "?IBDVStUfr2P_i`Vd,X-"
+                   }
+                  },
+                  "TO": {
+                   "shadow": {
+                    "type": "goal",
+                    "id": "V06qj63hP2:4lzh35iO-",
+                    "fields": {
+                     "GOAL_TYPE": "GOAL_OPP"
+                    }
+                   },
+                   "block": {
+                    "type": "player",
+                    "id": "-gohIF645pDb|F#||OKB",
+                    "fields": {
+                     "PLAYER_TEAM": "PLAYER_TEAM_OPP",
+                     "PLAYER_ROLE": "PLAYER_ROLE_ALL",
+                     "PLAYER_SIDE": "PLAYER_SIDE_ALL",
+                     "PLAYER_POS": "PLAYER_POS_NEAR"
+                    },
+                    "inputs": {
+                     "PLAYER_POS_REF": {
+                      "shadow": {
+                       "type": "myself",
+                       "id": "XtXtPI_aGX[iOH5hu#1r"
+                      }
+                     }
+                    }
+                   }
+                  }
+                 }
+                }
+               },
+               "RIGHT": {
+                "shadow": {
+                 "type": "math_number",
+                 "id": "XqwJ1VuWuP=p@R!Z7tGt",
+                 "fields": {
+                  "NUM": 45
+                 }
+                }
+               }
+              }
+             }
+            },
+            "THEN": {
+             "block": {
+              "type": "shoot",
+              "id": "A^[+bGul1[x|r(I+pAn@",
+              "inputs": {
+               "NAME": {
+                "shadow": {
+                 "type": "goal",
+                 "id": "%wQ|jfXa6JhRL~Ue/Olu",
+                 "fields": {
+                  "GOAL_TYPE": "GOAL_OPP"
+                 }
+                },
+                "block": {
+                 "type": "player",
+                 "id": "KMp%`vRNN$o6F/.ZwW._",
+                 "fields": {
+                  "PLAYER_TEAM": "PLAYER_TEAM_OWN",
+                  "PLAYER_ROLE": "PLAYER_ROLE_ALL",
+                  "PLAYER_SIDE": "PLAYER_SIDE_ALL",
+                  "PLAYER_POS": "PLAYER_POS_NEAR"
+                 },
+                 "inputs": {
+                  "PLAYER_POS_REF": {
+                   "shadow": {
+                    "type": "myself",
+                    "id": "5`7+z-!-@2M@+]h2h^82"
+                   },
+                   "block": {
+                    "type": "goal",
+                    "id": "]b$BdW;5!:tS%Ev@jf{#",
+                    "fields": {
+                     "GOAL_TYPE": "GOAL_OPP"
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            },
+            "ELSE": {
+             "block": {
+              "type": "move",
+              "id": "NTH)=mPTMYSMs+-)r6YI",
+              "inputs": {
+               "NAME": {
+                "shadow": {
+                 "type": "goal",
+                 "id": "C,p*TXA7M07Z[v5aQR`r",
+                 "fields": {
+                  "GOAL_TYPE": "GOAL_OPP"
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "event_ball_opponent",
+     "id": "9mSuZ#Fr*fF,Yh=m=so@",
+     "x": -675,
+     "y": 601,
+     "inputs": {
+      "DO": {
+       "block": {
+        "type": "custom_if",
+        "id": "#_U8=uB$k9MTS.%jH:f3",
+        "inputs": {
+         "IF": {
+          "block": {
+           "type": "logic_operation",
+           "id": "5:/3:A=mz6snA(mDTX0|",
+           "fields": {
+            "OP": "OR"
+           },
+           "inputs": {
+            "A": {
+             "block": {
+              "type": "closest",
+              "id": "BgO4Lq(sd*P8H[nzhInV",
+              "inputs": {
+               "NAME": {
+                "shadow": {
+                 "type": "ball",
+                 "id": "L^TIjZ7KlEn_I1j.7Ove"
+                }
+               }
+              }
+             }
+            },
+            "B": {
+             "block": {
+              "type": "role_and_side",
+              "id": "kNZK:2Q6_bG+QQ1#Sj7y",
+              "fields": {
+               "ROLE": "ROLE_DFS",
+               "SIDE": "SIDE_ALL"
+              },
+              "inputs": {
+               "PLAYER": {
+                "shadow": {
+                 "type": "myself",
+                 "id": "cpw!rAOC[gWInx4tD$Xs"
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         },
+         "THEN": {
+          "block": {
+           "type": "move",
+           "id": "O8fQx_G;jhNnlsxEM)n$",
+           "inputs": {
+            "NAME": {
+             "shadow": {
+              "type": "goal",
+              "id": "](n%@u5`D8KD90wytLJ~",
+              "fields": {
+               "GOAL_TYPE": "GOAL_OPP"
+              }
+             },
+             "block": {
+              "type": "ball",
+              "id": "ByeHG/WCnX`rb+;2Mgb^"
+             }
+            }
+           }
+          }
+         },
+         "ELSE": {
+          "block": {
+           "type": "procedures_callnoreturn",
+           "id": "3w~d{G~@r~L!Z9UtFY++",
+           "extraState": {
+            "name": "reposition"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "event_ball_teammate",
+     "id": "VTiyPA}EXCc`__V)4#hg",
+     "x": 235,
+     "y": 532,
+     "inputs": {
+      "DO": {
+       "block": {
+        "type": "procedures_callnoreturn",
+        "id": "27{ur-tm,_Jvtib.u$V_",
+        "extraState": {
+         "name": "reposition"
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "event_ball_none",
+     "id": "5?W~eyz6fDp1ef7%hD]1",
+     "x": -690,
+     "y": 842,
+     "inputs": {
+      "DO": {
+       "block": {
+        "type": "custom_if",
+        "id": "Is9IV=Sekw{V1F6~[g.@",
+        "inputs": {
+         "IF": {
+          "block": {
+           "type": "closest",
+           "id": "M,(Ab:l;aiX[rLaWv4{/",
+           "inputs": {
+            "NAME": {
+             "shadow": {
+              "type": "ball",
+              "id": "cKI%.[?@]JbRmY7+W3:d"
+             }
+            }
+           }
+          }
+         },
+         "THEN": {
+          "block": {
+           "type": "move",
+           "id": "=(VVa9%0$LB]g+:yd7zJ",
+           "inputs": {
+            "NAME": {
+             "shadow": {
+              "type": "goal",
+              "id": "2|K1BH4fY?X|*@0A`Dci",
+              "fields": {
+               "GOAL_TYPE": "GOAL_OPP"
+              }
+             },
+             "block": {
+              "type": "ball",
+              "id": ".4Pr4gdyv6L=Gh.by)=^"
+             }
+            }
+           }
+          }
+         },
+         "ELSE": {
+          "block": {
+           "type": "procedures_callnoreturn",
+           "id": "ZU|UYc{%Q5n#0EDm5k!",
+           "extraState": {
+            "name": "reposition"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "procedures_defnoreturn",
+     "id": "3g)c`aRIHF$t],%LbB==",
+     "x": 190,
+     "y": -59,
+     "fields": {
+      "NAME": "reposition"
+     },
+     "inputs": {
+      "STACK": {
+       "block": {
+        "type": "custom_if",
+        "id": "8gB`GpWNZ0=+Dv@%o[!+",
+        "inputs": {
+         "IF": {
+          "block": {
+           "type": "role_and_side",
+           "id": "@aWKKxRH`9rZQxtDK7Ns",
+           "fields": {
+            "ROLE": "ROLE_DFS",
+            "SIDE": "SIDE_RIGHT"
+           },
+           "inputs": {
+            "PLAYER": {
+             "shadow": {
+              "type": "myself",
+              "id": "[Fd7$y1648^UBR$:eh6Z"
+             }
+            }
+           }
+          }
+         },
+         "THEN": {
+          "block": {
+           "type": "move",
+           "id": "P?Z;/|6O2A*h/]c3:tjl",
+           "inputs": {
+            "NAME": {
+             "shadow": {
+              "type": "goal",
+              "id": "!$/4lry2$sw--J`iVJoF",
+              "fields": {
+               "GOAL_TYPE": "GOAL_OPP"
+              }
+             },
+             "block": {
+              "type": "grid",
+              "id": "Jk17UssrU-E=x6GQg*Jm",
+              "fields": {
+               "GRID_COL": "3",
+               "GRID_ROW": "5"
+              }
+             }
+            }
+           }
+          }
+         },
+         "ELSE": {
+          "block": {
+           "type": "custom_if",
+           "id": "GAz-L4]kjt4~(T;T$*r)",
+           "inputs": {
+            "IF": {
+             "block": {
+              "type": "role_and_side",
+              "id": "O;hfV;jZ6ypv-]%iIpO5",
+              "fields": {
+               "ROLE": "ROLE_DFS",
+               "SIDE": "SIDE_LEFT"
+              },
+              "inputs": {
+               "PLAYER": {
+                "shadow": {
+                 "type": "myself",
+                 "id": "G`W0P`g]SS9UV+Qjce13"
+                }
+               }
+              }
+             }
+            },
+            "THEN": {
+             "block": {
+              "type": "move",
+              "id": ",8%h_`(!Gc;ZOZF%)]y@",
+              "inputs": {
+               "NAME": {
+                "shadow": {
+                 "type": "goal",
+                 "id": "r^#j6U~F@gE|Axa=c~[h",
+                 "fields": {
+                  "GOAL_TYPE": "GOAL_OPP"
+                 }
+                },
+                "block": {
+                 "type": "grid",
+                 "id": "|iqAfBp1}oW2.qI:[iaw",
+                 "fields": {
+                  "GRID_COL": "3",
+                  "GRID_ROW": "4"
+                 }
+                }
+               }
+              }
+             }
+            },
+            "ELSE": {
+             "block": {
+              "type": "custom_if",
+              "id": "-CZJ{$p#%a4)zZtWI$D3",
+              "inputs": {
+               "IF": {
+                "block": {
+                 "type": "role_and_side",
+                 "id": "wI,aJV{ASMo^z@UdGN$8",
+                 "fields": {
+                  "ROLE": "ROLE_ATK",
+                  "SIDE": "SIDE_RIGHT"
+                 },
+                 "inputs": {
+                  "PLAYER": {
+                   "shadow": {
+                    "type": "myself",
+                    "id": "RsDyL!`ObwFN;jT:Czx!"
+                   }
+                  }
+                 }
+                }
+               },
+               "THEN": {
+                "block": {
+                 "type": "move",
+                 "id": "4Eq%FO*1[!ub_GD#3I}U",
+                 "inputs": {
+                  "NAME": {
+                   "shadow": {
+                    "type": "goal",
+                    "id": "Z$#wP}j?$;R5)},BCMtV",
+                    "fields": {
+                     "GOAL_TYPE": "GOAL_OPP"
+                    }
+                   },
+                   "block": {
+                    "type": "grid",
+                    "id": "Hoh{E31_]mtcW7s~5_A)",
+                    "fields": {
+                     "GRID_COL": "3",
+                     "GRID_ROW": "3"
+                    }
+                   }
+                  }
+                 }
+                }
+               },
+               "ELSE": {
+                "block": {
+                 "type": "move",
+                 "id": ",{lJNoA+bX]I6A2MHi1l",
+                 "inputs": {
+                  "NAME": {
+                   "shadow": {
+                    "type": "goal",
+                    "id": "s?,1bUOgQ^Zha.;[9jFM",
+                    "fields": {
+                     "GOAL_TYPE": "GOAL_OPP"
+                    }
+                   },
+                   "block": {
+                    "type": "grid",
+                    "id": "y]@fu,48L5xgures[Nr/",
+                    "fields": {
+                     "GRID_COL": "3",
+                     "GRID_ROW": "2"
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }

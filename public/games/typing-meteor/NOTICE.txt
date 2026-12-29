@@ -1,0 +1,12 @@
+Typing Meteor - CKM Arcade notice
+
+Source: https://github.com/nothans/typing-meteor
+Version: 0ce3655
+License: MIT (see LICENSE)
+
+Changes made for CKM Arcade (game.ckmkh.com):
+- Replaced the Tailwind Play CDN script with a locally compiled tailwind.css generated from index.html.
+- Self-hosted the Press Start 2P font (fonts/, SIL OFL 1.1) instead of loading Google Fonts.
+- Removed screenshot/README metadata files that are not used at runtime.
+- Removed the extra static heart after the lives counter so the HUD shows five lives.
+- Added the shared CKM Arcade back-link script.

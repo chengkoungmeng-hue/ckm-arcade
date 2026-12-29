@@ -1,0 +1,13 @@
+Grid Garden - CKM Arcade notice
+
+Source: https://github.com/thomaspark/gridgarden (gh-pages branch)
+Version: 1a8b84e
+License: MIT (see LICENSE)
+
+Changes made for CKM Arcade (game.ckmkh.com):
+- Removed Google Analytics (page snippet and in-game ga() event calls), BuySellAds, Twitter and Facebook widgets, the share/promo block and external links.
+- Removed the Google Fonts stylesheet; system fallback fonts are used.
+- Removed the Code.org Hour of Code tracking pixels embedded in the level instructions.
+- Copied animate.css and jQuery from the repository node_modules into vendor/.
+- Prefixed localStorage keys with arcade.grid-garden. so progress cannot collide with sibling games on the same origin.
+- Linked the sibling Flexbox Froggy game locally; added the shared CKM Arcade back-link script.

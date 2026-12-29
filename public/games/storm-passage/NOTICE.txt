@@ -1,0 +1,10 @@
+Storm Passage - CKM Arcade notice
+
+Source: https://github.com/heldeneye/storm-passage
+Version: d19e7d594603a177ae038a84e8d442b9b40ba220
+License: MIT (see LICENSE). Bundled Three.js 0.180.0 is MIT (see THREE-LICENSE.txt).
+
+Changes made for CKM Arcade (game.ckmkh.com):
+- Built the single-file offline bundle with Vite (npm run build) and self-hosted it at /games/storm-passage/.
+- Renamed the localStorage key from storm-passage.encounters to arcade.storm-passage.encounters so it cannot collide with other games on this domain.
+- Added the shared CKM Arcade back-link script (arcade-back.js).

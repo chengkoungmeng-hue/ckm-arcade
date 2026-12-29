@@ -1,0 +1,12 @@
+Khmer Typing - CKM Arcade notice
+
+Source: https://github.com/passerelles-numeriques/khmer-typing
+Version: 3b107c7
+License: AGPL-3.0-or-later (see LICENSE)
+
+Changes made for CKM Arcade (game.ckmkh.com):
+- Built the web target (npm run build:web) on Node 24; replaced node-sass with dart-sass (sass 1.32.13) via a local shim so the legacy webpack 4 toolchain could compile.
+- Removed the PWA service worker registration from index.html together with service-worker.js, the precache manifest, manifest.json and robots.txt, avoiding a root-scope service worker conflict on the shared origin.
+- Removed root-absolute manifest and apple-touch-icon links; added a local favicon and the shared CKM Arcade back-link script.
+- The Vue runtime compiler uses new Function, so this path has a dedicated Content-Security-Policy with unsafe-eval.
+- Corresponding source is the upstream repository above (AGPL-3.0-or-later). No game logic was changed.

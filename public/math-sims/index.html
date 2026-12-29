@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CKM Math Lab - 6 Interactive Labs &amp; 30 Questions</title>
+  <meta name="description" content="Six interactive math labs for Grades 7-9: fraction bars, number line jumps, ratio mixer, area model algebra, balance scale and line explorer, plus a 30-question challenge and endless practice.">
+  <meta name="theme-color" content="#070d1f">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" href="/assets/fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/arcade.css">
+  <link rel="stylesheet" href="/css/math-sims.css">
+  <script type="module" src="/js/math-lab.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#labs">Skip to math labs</a>
+
+  <header class="arcade-top">
+    <a class="brand" href="/" aria-label="CKM Arcade home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
+          <rect x="4" y="6" width="32" height="24" rx="6" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M14 34h12M20 30v4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M12 16h6v4h-6zM22 16h6v4h-6z" fill="currentColor"/>
+          <path d="M13 24h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">CKM ARCADE</span>
+        <span class="brand-sub">MATH LAB</span>
+      </span>
+    </a>
+    <nav class="top-nav" aria-label="Site">
+      <a class="top-link" href="/">All games</a>
+    </nav>
+  </header>
+
+  <main class="math-main">
+    <section class="math-hero" aria-labelledby="pageTitle">
+      <p class="eyebrow">MATH LAB · GRADES 7–9</p>
+      <h1 id="pageTitle">CKM Math Lab</h1>
+      <p class="math-lead">Six interactive math labs to explore fractions, integers, ratio, area model algebra, equations and straight-line graphs. Then take the 30-question challenge or practise with endless generated questions.</p>
+    </section>
+
+    <section id="labs" class="math-section" aria-labelledby="labsTitle">
+      <div class="section-head">
+        <h2 id="labsTitle">6 interactive labs</h2>
+        <p>Change the numbers and watch the maths update. Everything runs in your browser — no accounts, no downloads, no external services.</p>
+      </div>
+      <div class="lab-grid" id="labGrid"></div>
+    </section>
+
+    <section id="quiz" class="math-section quiz-section" aria-labelledby="quizTitle">
+      <div class="section-head">
+        <h2 id="quizTitle">Practice and challenge</h2>
+        <p>Choose an answer, read the explanation, then open the matching lab if you want to explore the idea. Best scores are saved in this browser only.</p>
+      </div>
+      <div class="quiz-tabs" id="quizTabs" role="tablist" aria-label="Quiz modes">
+        <button type="button" class="quiz-tab is-active" data-quiz-mode="challenge" role="tab" aria-selected="true">30-question challenge</button>
+        <button type="button" class="quiz-tab" data-quiz-mode="practice" role="tab" aria-selected="false">Endless practice</button>
+      </div>
+      <div class="quiz-panel" id="quizPanel" aria-live="polite"></div>
+    </section>
+
+    <section class="math-section" aria-labelledby="keyTitle">
+      <details class="answer-key">
+        <summary id="keyTitle">Answer key and explanations for the 30 questions (teachers and parents)</summary>
+        <ol class="answer-list" id="answerKey"></ol>
+      </details>
+    </section>
+
+    <section class="math-section credits-box" aria-labelledby="creditsTitle">
+      <h2 id="creditsTitle">About this lab</h2>
+      <p>CKM Math Lab activities, questions and explanations were written for CKM Arcade (Cambodia Grades 7–9). All code and content are original to this site; no third-party simulation files are used.</p>
+      <p>Topics follow the lower-secondary curriculum: fractions and equivalent fractions, integers and number-line operations, ratio and proportion, area models for algebra, one-variable equations, and straight-line graphs.</p>
+      <p class="credits-legal">Copyright &copy; 2026 CKM (ckmkh.com). All rights reserved. <a href="/math-sims/LICENSE.txt">License</a> · <a href="/math-sims/NOTICE.txt">Third-party notices</a> · <a href="https://github.com/chengkoungmeng-hue/ckm-arcade/tree/main/public/math-sims" target="_blank" rel="noopener noreferrer">Source</a></p>
+    </section>
+  </main>
+
+  <footer class="arcade-foot">
+    <p>CKM Arcade · game.ckmkh.com · No ads, no sign-in.</p>
+  </footer>
+
+  <script src="/js/arcade-back.js" defer></script>
+</body>
+</html>

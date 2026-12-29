@@ -1,0 +1,14 @@
+SuperCodingBall - CKM Arcade notice
+
+Source: https://github.com/Orange-OpenSource/super-coding-ball
+Version: 3c318bc
+License: BSD-3-Clause (see LICENSE.txt) with Orange trademark clause
+
+Changes made for CKM Arcade (game.ckmkh.com):
+- Built with Angular CLI using --base-href /games/super-coding-ball/ so assets resolve under the Arcade sub-path.
+- Disabled the Angular service worker (removed registration in src/app/app.config.ts and the serviceWorker build option) for simple static hosting.
+- Removed the Firebase app initialisation and Google Analytics call from AppComponent and hid the "Play online!" button; the online multiplayer mode (Orange Webcom) is not configured here. Local play against the computer is unaffected.
+- Patched the built bundle's privacy "remove device data" helper so it deletes only SuperCodingBall's own localStorage keys instead of calling localStorage.clear() and wiping sibling games.
+- Fixed the 7 Blockly toolbox category icon URLs in the built CSS so they resolve under /games/super-coding-ball/assets/icons/ instead of 404ing at /assets/icons/.
+- Added the shared CKM Arcade back-link script.
+- Orange names and logos are not used to promote this site. Third-party notices are in THIRD-PARTY.txt.

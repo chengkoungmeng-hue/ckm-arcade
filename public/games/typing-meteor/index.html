@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Meteor - The Learn Typing Game</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="fonts/fonts.css">
+    <link rel="stylesheet" href="tailwind.css">
+    <style>
+        body {
+            font-family: 'Press Start 2P', cursive;
+            overflow: hidden;
+            user-select: none;
+        }
+        .game-container {
+            background-image: url('background.png');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .word {
+            position: absolute;
+            color: white;
+            font-size: 1.5rem; /* 24px */
+            padding: 0.5rem 1rem;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            text-shadow: 2px 2px 4px #000000;
+            transition: top 0.5s linear;
+        }
+        .typed {
+            color: #39FF14; /* Neon green */
+        }
+        .modal {
+            font-family: 'Inter', sans-serif;
+        }
+        .button-pixel-edge {
+            background: #4f46e5;
+            color: white;
+            position: relative;
+            box-shadow: 
+                inset -4px -4px 0px 0px #3730a3,
+                4px 4px 0 0 black,
+                8px 8px 0 0 black;
+        }
+        .button-pixel-edge:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 
+                inset -2px -2px 0px 0px #3730a3,
+                2px 2px 0 0 black,
+                6px 6px 0 0 black;
+        }
+        .button-pixel-edge:active {
+            transform: translate(4px, 4px);
+            box-shadow: 
+                inset -1px -1px 0px 0px #3730a3,
+                0 0 0 0 black,
+                4px 4px 0 0 black;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 flex items-center justify-center h-screen text-white">
+
+    <div id="game-wrapper" class="w-full max-w-4xl mx-auto p-4">
+        <!-- Header with Game Info -->
+        <div class="flex justify-between items-center mb-4 text-2xl">
+            <div>Score: <span id="score">0</span></div>
+            <div>Level: <span id="level">1</span></div>
+            <div>Lives: <span id="lives">5</span></div>
+        </div>
+
+        <!-- Game Area -->
+        <div id="game-container" class="game-container w-full h-[60vh] md:h-[70vh] border-4 border-indigo-500 rounded-lg shadow-2xl">
+            <!-- Words will be dynamically added here -->
+        </div>
+    </div>
+
+    <!-- Start/Game Over Modal -->
+    <div id="modal" class="modal absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center">
+        <div id="modal-content" class="text-center bg-white text-gray-800 p-10 rounded-lg shadow-lg">
+            <h2 id="modal-title" class="text-4xl font-bold mb-4">Typing Meteor</h2>
+            <p id="modal-text" class="text-xl mb-6">Type the falling words before they hit the bottom!</p>
+            <button id="start-button" class="button-pixel-edge text-2xl py-3 px-8 rounded-md">Start Game</button>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const gameContainer = document.getElementById('game-container');
+        const scoreEl = document.getElementById('score');
+        const levelEl = document.getElementById('level');
+        const livesEl = document.getElementById('lives');
+        const modal = document.getElementById('modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalText = document.getElementById('modal-text');
+        const startButton = document.getElementById('start-button');
+
+        // Game state
+        let score = 0;
+        let lives = 5;
+        let level = 1;
+        let gameIsActive = false;
+        let wordsOnScreen = [];
+        let gameInterval;
+
+        // Word lists for different levels
+        const wordsByLevel = [
+            [], // Level 0 (not used)
+            ['cat', 'dog', 'sun', 'run', 'big', 'red', 'bed', 'hat', 'hot', 'get'], // Level 1
+            ['jump', 'play', 'blue', 'ball', 'tree', 'fish', 'duck', 'milk', 'frog', 'grape'], // Level 2
+            ['happy', 'apple', 'green', 'water', 'earth', 'mouse', 'light', 'small', 'sound', 'write'], // Level 3
+            ['planet', 'space', 'rocket', 'galaxy', 'meteor', 'comet', 'alien', 'laser', 'stars', 'orbit'], // Level 4
+            ['adventure', 'beautiful', 'challenge', 'discover', 'education', 'fantastic', 'generous', 'important'] // Level 5
+        ];
+
+        // --- Event Listeners ---
+        startButton.addEventListener('click', startGame);
+        window.addEventListener('keydown', handleKeyPress);
+
+
+        /**
+         * Starts the game, resets state, and begins the game loop.
+         */
+        function startGame() {
+            // Reset game state
+            score = 0;
+            lives = 5;
+            level = 1;
+            wordsOnScreen = [];
+            gameIsActive = true;
+            
+            // Update UI
+            scoreEl.textContent = score;
+            levelEl.textContent = level;
+            updateLivesDisplay();
+            modal.style.display = 'none';
+            gameContainer.innerHTML = ''; // Clear any leftover words
+
+            // Start the game loop
+            gameInterval = setInterval(gameLoop, 1000 / 60); // 60 FPS
+        }
+
+        /**
+         * Main game loop, runs continuously.
+         */
+        function gameLoop() {
+            if (!gameIsActive) return;
+
+            // Chance to spawn a new word
+            if (Math.random() < 0.012 + (level * 0.003)) {
+                createWord();
+            }
+
+            // Move existing words
+            moveWords();
+        }
+
+        /**
+         * Creates a new word element and adds it to the game.
+         */
+        function createWord() {
+            const availableLevels = wordsByLevel.slice(1, level + 1);
+            const wordList = [].concat.apply([], availableLevels);
+            const text = wordList[Math.floor(Math.random() * wordList.length)];
+
+            const wordEl = document.createElement('div');
+            wordEl.className = 'word';
+            wordEl.textContent = text;
+            
+            // Set random horizontal position
+            const x = Math.random() * (gameContainer.clientWidth - 100);
+            wordEl.style.left = `${x}px`;
+            wordEl.style.top = `-30px`;
+
+            const wordObj = {
+                element: wordEl,
+                text: text,
+                typed: '',
+                y: -30,
+                speed: 0.5 + Math.random() * 0.5 + (level - 1) * 0.2
+            };
+
+            wordsOnScreen.push(wordObj);
+            gameContainer.appendChild(wordEl);
+        }
+
+        /**
+         * Moves all words on screen downwards and checks for collisions.
+         */
+        function moveWords() {
+            for (let i = wordsOnScreen.length - 1; i >= 0; i--) {
+                const wordObj = wordsOnScreen[i];
+                wordObj.y += wordObj.speed;
+                wordObj.element.style.top = `${wordObj.y}px`;
+
+                // Check if word hits the bottom
+                if (wordObj.y > gameContainer.clientHeight) {
+                    removeWord(wordObj, i);
+                    loseLife();
+                }
+            }
+        }
+
+        /**
+         * Handles user keyboard input.
+         * @param {KeyboardEvent} e - The keyboard event.
+         */
+        function handleKeyPress(e) {
+            if (!gameIsActive) return;
+
+            const key = e.key.toLowerCase();
+            if (key.length !== 1 || !/[a-z]/.test(key)) return; // Ignore non-letter keys
+
+            // Find the first word that starts with the remaining untyped part
+            for (let i = 0; i < wordsOnScreen.length; i++) {
+                const wordObj = wordsOnScreen[i];
+                const untypedPart = wordObj.text.substring(wordObj.typed.length);
+                
+                if (untypedPart.startsWith(key)) {
+                    wordObj.typed += key;
+                    updateWordDisplay(wordObj);
+
+                    // Check if word is complete
+                    if (wordObj.typed === wordObj.text) {
+                        score += wordObj.text.length * 10;
+                        scoreEl.textContent = score;
+                        createExplosion(wordObj.element.style.left, wordObj.element.style.top);
+                        removeWord(wordObj, i);
+                        checkLevelUp();
+                    }
+                    // Break after finding and processing one word to avoid typing on multiple words at once
+                    return; 
+                }
+            }
+        }
+        
+        /**
+         * Updates the visual display of a word to show typed letters.
+         * @param {object} wordObj - The word object to update.
+         */
+        function updateWordDisplay(wordObj) {
+            wordObj.element.innerHTML = `<span class="typed">${wordObj.typed}</span>${wordObj.text.substring(wordObj.typed.length)}`;
+        }
+        
+        /**
+         * Checks if the player's score is high enough to level up.
+         */
+        function checkLevelUp() {
+            const nextLevel = level + 1;
+            const scoreToLevelUp = nextLevel * 150;
+            if (score >= scoreToLevelUp && level < wordsByLevel.length -1 ) {
+                level = nextLevel;
+                levelEl.textContent = level;
+                // You can add a level up notification here
+            }
+        }
+
+        /**
+         * Decrements a life and checks for game over.
+         */
+        function loseLife() {
+            lives--;
+            updateLivesDisplay();
+            if (lives <= 0) {
+                gameOver();
+            }
+        }
+        
+        /**
+         * Updates the heart icons for the lives display.
+         */
+        function updateLivesDisplay() {
+            let hearts = '';
+            for(let i=0; i < 5; i++) {
+                hearts += i < lives ? '❤️' : '🖤';
+            }
+            livesEl.innerHTML = hearts;
+        }
+
+        /**
+         * Ends the game and shows the game over modal.
+         */
+        function gameOver() {
+            gameIsActive = false;
+            clearInterval(gameInterval);
+            modalTitle.textContent = "Game Over!";
+            modalText.textContent = `You reached level ${level} with a score of ${score}.`;
+            startButton.textContent = "Play Again";
+            modal.style.display = 'flex';
+        }
+
+        /**
+         * Removes a word from the game.
+         * @param {object} wordObj - The word object to remove.
+         * @param {number} index - The index of the word in the wordsOnScreen array.
+         */
+        function removeWord(wordObj, index) {
+            wordObj.element.remove();
+            wordsOnScreen.splice(index, 1);
+        }
+        
+        /**
+         * Creates a simple particle explosion effect.
+         * @param {string} x - The left CSS property.
+         * @param {string} y - The top CSS property.
+         */
+        function createExplosion(x, y) {
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.left = x;
+                particle.style.top = y;
+                particle.style.width = '10px';
+                particle.style.height = '10px';
+                particle.style.borderRadius = '50%';
+                particle.style.background = ['#FFD700', '#FFA500', '#FF4500', '#FFFF00'][Math.floor(Math.random() * 4)];
+                
+                const angle = Math.random() * Math.PI * 2;
+                const force = Math.random() * 8 + 4;
+                const dx = Math.cos(angle) * force;
+                const dy = Math.sin(angle) * force;
+                
+                gameContainer.appendChild(particle);
+
+                let life = 0;
+                const animateParticle = () => {
+                    if (life > 40) {
+                        particle.remove();
+                        return;
+                    }
+                    particle.style.transform = `translate(${dx * life}px, ${dy * life}px)`;
+                    life++;
+                    requestAnimationFrame(animateParticle);
+                };
+                animateParticle();
+            }
+        }
+    </script>
+    <script src="/js/arcade-back.js" defer></script>
+</body>
+</html>

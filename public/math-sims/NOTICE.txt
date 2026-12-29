@@ -1,0 +1,28 @@
+CKM MATH LAB - NOTICE
+
+CKM Math Lab
+- Copyright (c) 2026 CKM (ckmkh.com). All rights reserved.
+- License: CKM Original License (proprietary, all rights reserved; see LICENSE.txt).
+- Original work: six interactive labs (Fraction Bars, Number Line Jump,
+  Ratio Mixer, Area Model Algebra, Balance Scale, Line Explorer), the
+  30-question challenge and answer key, the endless-practice generator,
+  SVG visuals, interface and WebAudio sound effects were created for CKM.
+- No third-party simulation files, scripts, trackers, ads, analytics or
+  remote fonts are loaded at runtime. PhET / external math simulations are
+  not used.
+
+Third-party font software (self-hosted in /assets/fonts/):
+- Chakra Petch
+  Copyright 2018 The Chakra Petch Project Authors
+  (https://github.com/m4rc1e/Chakra-Petch.git)
+  SIL Open Font License 1.1 - see /assets/fonts/OFL-ChakraPetch.txt
+- Space Grotesk
+  Copyright 2020 The Space Grotesk Project Authors
+  (https://github.com/floriankarsten/space-grotesk)
+  SIL Open Font License 1.1 - see /assets/fonts/OFL-SpaceGrotesk.txt
+- JetBrains Mono
+  Copyright 2020 The JetBrains Mono Project Authors
+  (https://github.com/JetBrains/JetBrainsMono)
+  SIL Open Font License 1.1 - see /assets/fonts/OFL-JetBrainsMono.txt
+
+Any product names or brands mentioned remain the property of their owners.

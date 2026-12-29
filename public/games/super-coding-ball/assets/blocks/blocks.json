@@ -1,0 +1,724 @@
+[
+  {
+    "type": "custom_if",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%{BKY_CUSTOM_IF}",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "IF",
+        "check": "Boolean"
+      },
+      {
+        "type": "input_statement",
+        "name": "THEN"
+      },
+      {
+        "type": "input_statement",
+        "name": "ELSE"
+      }
+    ],
+    "previousStatement": null,
+    "inputsInline": false,
+    "style": "condition_blocks"
+  },
+  {
+    "type": "custom_compare",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%1 %2 %3 %4",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "LEFT",
+        "check": "Number"
+      },
+      {
+        "type": "field_dropdown",
+        "name": "INEQUALITY",
+        "options": [
+          [
+            "<",
+            "LOWER"
+          ],
+          [
+            ">",
+            "GREATER"
+          ]
+        ]
+      },
+      {
+        "type": "input_dummy",
+        "name": "NAME"
+      },
+      {
+        "type": "input_value",
+        "name": "RIGHT",
+        "check": "Number"
+      }
+    ],
+    "output": "Boolean",
+    "style": "condition_blocks"
+  },
+  {
+    "type": "event_ball_mine",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%{BKY_WHEN_HAVE_BALL}",
+    "args0": [
+      {
+        "type": "input_dummy",
+        "name": "NAME"
+      },
+      {
+        "type": "input_statement",
+        "name": "DO"
+      }
+    ],
+    "style": "event_blocks"
+  },
+  {
+    "type": "event_ball_teammate",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%{BKY_WHEN_TEAMMATE_HAS_BALL}",
+    "args0": [
+      {
+        "type": "input_dummy",
+        "name": "NAME"
+      },
+      {
+        "type": "input_statement",
+        "name": "DO"
+      }
+    ],
+    "style": "event_blocks"
+  },
+  {
+    "type": "event_ball_opponent",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%{BKY_WHEN_OPPONENT_HAS_BALL}",
+    "args0": [
+      {
+        "type": "input_dummy",
+        "name": "NAME"
+      },
+      {
+        "type": "input_statement",
+        "name": "DO"
+      }
+    ],
+    "style": "event_blocks"
+  },
+  {
+    "type": "event_ball_none",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%{BKY_WHEN_NOONE_HAS_BALL}",
+    "args0": [
+      {
+        "type": "input_dummy",
+        "name": "NAME"
+      },
+      {
+        "type": "input_statement",
+        "name": "DO"
+      }
+    ],
+    "style": "event_blocks"
+  },
+  {
+    "type": "shoot",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%{BKY_SHOOT_TO}",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "NAME",
+        "check": [
+          "place",
+          "player"
+        ]
+      }
+    ],
+    "previousStatement": null,
+    "style": "action_blocks"
+  },
+  {
+    "type": "move",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%{BKY_GO_TO}",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "NAME",
+        "check": [
+          "place",
+          "player"
+        ]
+      }
+    ],
+    "previousStatement": null,
+    "style": "action_blocks"
+  },
+  {
+    "type": "sprint",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%{BKY_SPRINT_TO}",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "NAME",
+        "check": [
+          "place",
+          "player"
+        ]
+      }
+    ],
+    "previousStatement": null,
+    "style": "action_blocks"
+  },
+  {
+    "type": "call_for_ball",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%{BKY_CALL_FOR_BALL}",
+    "args0": [
+      {
+        "type": "input_dummy",
+        "name": "NAME"
+      }
+    ],
+    "previousStatement": null,
+    "style": "action_blocks"
+  },
+  {
+    "type": "goal",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%1 %2",
+    "args0": [
+      {
+        "type": "field_dropdown",
+        "name": "GOAL_TYPE",
+        "options": [
+          [
+            "%{BKY_OPPONENTS_GOAL}",
+            "GOAL_OPP"
+          ],
+          [
+            "%{BKY_OUR_GOAL}",
+            "GOAL_OWN"
+          ]
+        ]
+      },
+      {
+        "type": "input_dummy",
+        "name": "NAME"
+      }
+    ],
+    "output": "place",
+    "style": "position_blocks"
+  },
+  {
+    "type": "grid",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%1 %2 %3",
+    "args0": [
+      {
+        "type": "field_dropdown",
+        "name": "GRID_COL",
+        "options": [
+          [
+            "A",
+            "1"
+          ],
+          [
+            "B",
+            "2"
+          ],
+          [
+            "C",
+            "3"
+          ],
+          [
+            "D",
+            "4"
+          ],
+          [
+            "E",
+            "5"
+          ]
+        ]
+      },
+      {
+        "type": "field_dropdown",
+        "name": "GRID_ROW",
+        "options": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "2",
+            "2"
+          ],
+          [
+            "3",
+            "3"
+          ],
+          [
+            "4",
+            "4"
+          ],
+          [
+            "5",
+            "5"
+          ]
+        ]
+      },
+      {
+        "type": "input_dummy",
+        "name": "NAME"
+      }
+    ],
+    "output": "place",
+    "style": "position_blocks"
+  },
+  {
+    "type": "position",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%{BKY_MY_TARGET_POSITION}",
+    "args0": [
+      {
+        "type": "input_dummy",
+        "name": "NAME"
+      }
+    ],
+    "output": "place",
+    "style": "position_blocks"
+  },
+  {
+    "type": "middle",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%{BKY_MIDDLE_BETWEEN}",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "POS1",
+        "align": "RIGHT",
+        "check": [
+          "place",
+          "player"
+        ]
+      },
+      {
+        "type": "input_value",
+        "name": "POS2",
+        "align": "RIGHT",
+        "check": [
+          "place",
+          "player"
+        ]
+      }
+    ],
+    "output": "place",
+    "style": "position_blocks"
+  },
+  {
+    "type": "player",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%{BKY_PLAYER}",
+    "args0": [
+      {
+        "type": "field_dropdown",
+        "name": "PLAYER_TEAM",
+        "options": [
+          [
+            "%{BKY_TEAMMATE}",
+            "PLAYER_TEAM_OWN"
+          ],
+          [
+            "%{BKY_OPPONENT}",
+            "PLAYER_TEAM_OPP"
+          ]
+        ]
+      },
+      {
+        "type": "input_dummy",
+        "name": "NAME"
+      },
+      {
+        "type": "field_dropdown",
+        "name": "PLAYER_ROLE",
+        "options": [
+          [
+            "%{BKY_ALL}",
+            "PLAYER_ROLE_ALL"
+          ],
+          [
+            "%{BKY_ATTACKER}",
+            "PLAYER_ROLE_ATK"
+          ],
+          [
+            "%{BKY_DEFENDER}",
+            "PLAYER_ROLE_DFS"
+          ]
+        ]
+      },
+      {
+        "type": "field_dropdown",
+        "name": "PLAYER_SIDE",
+        "options": [
+          [
+            "%{BKY_ALL}",
+            "PLAYER_SIDE_ALL"
+          ],
+          [
+            "%{BKY_RIGHT}",
+            "PLAYER_SIDE_RIGHT"
+          ],
+          [
+            "%{BKY_LEFT}",
+            "PLAYER_SIDE_LEFT"
+          ]
+        ]
+      },
+      {
+        "type": "input_dummy",
+        "name": "NAME"
+      },
+      {
+        "type": "field_dropdown",
+        "name": "PLAYER_POS",
+        "options": [
+          [
+            "%{BKY_NEAR}",
+            "PLAYER_POS_NEAR"
+          ],
+          [
+            "%{BKY_FAR}",
+            "PLAYER_POS_FAR"
+          ]
+        ]
+      },
+      {
+        "type": "input_value",
+        "name": "PLAYER_POS_REF",
+        "check": [
+          "place",
+          "player"
+        ]
+      }
+    ],
+    "output": "player",
+    "inputsInline": false,
+    "style": "position_blocks",
+    "extensions": ["player_needs_a_reference_position_extension"]
+  },
+  {
+    "type": "ball",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%{BKY_BALL}",
+    "args0": [
+      {
+        "type": "input_dummy",
+        "name": "NAME"
+      }
+    ],
+    "output": "place",
+    "style": "position_blocks"
+  },
+  {
+    "type": "myself",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%{BKY_MYSELF}",
+    "args0": [
+      {
+        "type": "input_dummy",
+        "name": "NAME"
+      }
+    ],
+    "output": "player",
+    "style": "position_blocks"
+  },
+  {
+    "type": "distance",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%{BKY_DISTANCE_BETWEEN}",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "FROM",
+        "align": "RIGHT",
+        "check": [
+          "place",
+          "player"
+        ]
+      },
+      {
+        "type": "input_value",
+        "name": "TO",
+        "align": "RIGHT",
+        "check": [
+          "place",
+          "player"
+        ]
+      }
+    ],
+    "output": "Number",
+    "style": "value_blocks"
+  },
+  {
+    "type": "place",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%{BKY_PLACE_COL_LINE} ",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ITEM",
+        "align": "RIGHT",
+        "check": [
+          "place",
+          "player"
+        ]
+      },
+      {
+        "type": "field_dropdown",
+        "name": "POS_COL",
+        "options": [
+          [
+            "A",
+            "1"
+          ],
+          [
+            "B",
+            "2"
+          ],
+          [
+            "C",
+            "3"
+          ],
+          [
+            "D",
+            "4"
+          ],
+          [
+            "E",
+            "5"
+          ],
+          [
+            "%{BKY_ALL}",
+            "0"
+          ]
+        ]
+      },
+      {
+        "type": "field_dropdown",
+        "name": "POS_ROW",
+        "options": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "2",
+            "2"
+          ],
+          [
+            "3",
+            "3"
+          ],
+          [
+            "4",
+            "4"
+          ],
+          [
+            "5",
+            "5"
+          ],
+          [
+            "%{BKY_ALL}",
+            "0"
+          ]
+        ]
+      },
+      {
+        "type": "input_dummy",
+        "name": "NAME",
+        "align": "RIGHT"
+      }
+    ],
+    "output": "Boolean",
+    "style": "condition_blocks"
+  },
+  {
+    "type": "energy",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%{BKY_ENERGY_OF}",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "NAME",
+        "check": "player"
+      }
+    ],
+    "output": "Number",
+    "style": "value_blocks"
+  },
+  {
+    "type": "closest",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%{BKY_I_AM_CLOSEST_TO}",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "NAME",
+        "check": [
+          "place",
+          "player"
+        ]
+      }
+    ],
+    "output": "Boolean",
+    "style": "condition_blocks"
+  },
+  {
+    "type": "role_and_side",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%{BKY_ROLE_AND_SIDE}",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "PLAYER",
+        "check": "player"
+      },
+      {
+        "type": "field_dropdown",
+        "name": "ROLE",
+        "options": [
+          [
+            "%{BKY_ATTACKER}",
+            "ROLE_ATK"
+          ],
+          [
+            "%{BKY_DEFENDER}",
+            "ROLE_DFS"
+          ],
+          [
+            "%{BKY_ALL}",
+            "ROLE_ALL"
+          ]
+        ]
+      },
+      {
+        "type": "field_dropdown",
+        "name": "SIDE",
+        "options": [
+          [
+            "%{BKY_RIGHT}",
+            "SIDE_RIGHT"
+          ],
+          [
+            "%{BKY_LEFT}",
+            "SIDE_LEFT"
+          ],
+          [
+            "%{BKY_ALL}",
+            "SIDE_ALL"
+          ]
+        ]
+      },
+      {
+        "type": "input_dummy",
+        "name": "NAME"
+      }
+    ],
+    "output": "Boolean",
+    "style": "condition_blocks"
+  },
+  {
+    "type": "math_number",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%1 %2",
+    "args0": [
+      {
+        "type": "field_slider",
+        "name": "NUM",
+        "value": 50,
+        "min": 0,
+        "max": 300,
+        "precision": 5
+      },
+      {
+        "type": "input_dummy",
+        "name": "NAME"
+      }
+    ],
+    "output": "Number",
+    "style": "math_blocks"
+  },
+  {
+    "type": "elapsed_time",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%{BKY_ELAPSED_TIME}",
+    "args0": [
+      {
+        "type": "input_dummy",
+        "name": "NAME"
+      }
+    ],
+    "output": "Number",
+    "style": "value_blocks"
+  },
+  {
+    "type": "leading_team",
+    "tooltip": "",
+    "helpUrl": "",
+    "message0": "%{BKY_LEADING_TEAM}",
+    "args0": [
+      {
+        "type": "field_dropdown",
+        "name": "TEAM",
+        "options": [
+          [
+            "%{BKY_LEADING_TEAM_OWN}",
+            "TEAM_OWN"
+          ],
+          [
+            "%{BKY_LEADING_TEAM_OPP}",
+            "TEAM_OPP"
+          ],
+          [
+            "%{BKY_LEADING_TEAM_NONE}",
+            "TEAM_NONE"
+          ]
+        ]
+      },
+      {
+        "type": "input_dummy",
+        "name": "NAME"
+      }
+    ],
+    "output": "Boolean",
+    "style": "condition_blocks"
+  }
+]

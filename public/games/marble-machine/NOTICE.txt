@@ -1,0 +1,11 @@
+Marble Machine - CKM Arcade notice
+
+Source: https://github.com/brepre109/marble-machine
+Version: 44f228f
+License: MIT (see LICENSE)
+
+Changes made for CKM Arcade (game.ckmkh.com):
+- Self-hosted the Fredoka font (fonts/, SIL OFL 1.1) instead of loading Google Fonts.
+- Added grid-auto-rows: max-content to the level-card grid so card names and coin progress are no longer clipped.
+- Raised the shared CKM Arcade back link above the bottom control bar during play so it does not cover the Back and Retry buttons, and reserved footer space so the menu back link does not overlap level cards or footer text.
+- Added the shared CKM Arcade back-link script.

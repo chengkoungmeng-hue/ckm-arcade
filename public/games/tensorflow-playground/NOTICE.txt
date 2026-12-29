@@ -1,0 +1,12 @@
+Neural Network Playground (TensorFlow Playground) - CKM Arcade notice
+
+Source: https://github.com/tensorflow/playground (gh-pages build)
+Version: 37634de
+License: Apache-2.0 (see LICENSE)
+
+Changes made for CKM Arcade (game.ckmkh.com):
+- Used the built gh-pages bundle (index.html, bundle.js, bundle.css, lib.js).
+- Removed analytics.js, OG/Twitter metadata and the Google Fonts link; removed the leftover ga() calls from bundle.js so Play and Step work without "ga is not defined".
+- Self-hosted Roboto and Material Icons fonts in fonts/ (Apache-2.0).
+- Added ckm-fixes.css to scale the fixed 944px desktop layout down on narrower desktop windows without horizontal scrolling.
+- Added the shared CKM Arcade back-link script, mounted inside the page header (top-left of the blue header, scrolls with the header) so it does not overlay controls or content while scrolling.

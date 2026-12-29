@@ -1,0 +1,8 @@
+JavaScript Tetris - CKM Arcade notice
+
+Source: https://github.com/jakesgordon/javascript-tetris
+Version: e5c0c42
+License: MIT (see LICENSE)
+
+Changes made for CKM Arcade (game.ckmkh.com):
+- Added the shared CKM Arcade back-link script. Game code is unchanged.

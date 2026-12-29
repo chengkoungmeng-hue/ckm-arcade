@@ -1,0 +1,10 @@
+Darwin's Garage - CKM Arcade notice
+
+Source: https://github.com/ctkrug/darwin-s-garage
+Version: 9e213c9
+License: MIT (see LICENSE)
+
+Changes made for CKM Arcade (game.ckmkh.com):
+- Built the static bundle with Vite (site/ output, relative base).
+- Self-hosted Bungee, IBM Plex Mono and IBM Plex Sans fonts (fonts/, SIL OFL 1.1) instead of loading Google Fonts.
+- Added the shared CKM Arcade back-link script, mounted inline in the masthead next to the mute button so it never overlays the canvas or page text.

@@ -1,0 +1,11 @@
+Cube Composer - CKM Arcade notice
+
+Source: https://github.com/sharkdp/cube-composer
+Version: 83e5b66
+License: MIT (see LICENSE)
+
+Changes made for CKM Arcade (game.ckmkh.com):
+- dist/main.js and dist/main.css were taken from the author's live deployment (https://david-peter.de/cube-composer/) because the repository requires a legacy PureScript 0.11 + Bower build toolchain.
+- Removed Google Analytics, the GitHub star iframe, Google Fonts (Roboto Condensed self-hosted in fonts/, SIL OFL 1.1) and external footer links.
+- Namespaced the localStorage state key (arcade.cube-composer.gameState) and limited its error-recovery reset to that key so it cannot wipe other games on the same origin.
+- Made #container fluid (width: 100%; max-width: 800px) and #canvas width: 100%; height: auto so 800px-wide layouts do not overflow by the scrollbar width.

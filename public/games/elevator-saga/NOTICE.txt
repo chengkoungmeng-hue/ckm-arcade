@@ -1,0 +1,12 @@
+Elevator Saga - CKM Arcade notice
+
+Source: https://github.com/magwo/elevatorsaga
+Version: e0c55bf
+License: MIT (see LICENSE.txt)
+
+Changes made for CKM Arcade (game.ckmkh.com):
+- Self-hosted the Oswald font (fonts/, SIL OFL 1.1) instead of loading Google Fonts.
+- Removed Google Analytics from index.html and documentation.html and rendered external links as plain text.
+- Removed the link to the upstream test runner; added the shared CKM Arcade back-link script, mounted inline in the page header (no floating overlay over the editor or footer).
+- Added a zoom rule on .container so the fixed 1220px desktop layout scales down to fit narrower desktop windows without horizontal scrolling.
+- The game evaluates player-written JavaScript with eval(), so its path has a dedicated CSP with unsafe-eval.

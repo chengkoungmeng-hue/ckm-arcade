@@ -1,0 +1,23 @@
+{
+  "event_category": {
+    "colour": "#ffbf00"
+  },
+  "condition_category": {
+    "colour": "#59c059"
+  },
+  "action_category": {
+    "colour": "#4c97ff"
+  },
+  "position_category": {
+    "colour": "#ff6680"
+  },
+  "value_category": {
+    "colour": "#ff8c1a"
+  },
+  "advanced_category": {
+    "colour": "#888888"
+  },
+  "my_actions_category": {
+    "colour": "#9a66ff"
+  }
+}

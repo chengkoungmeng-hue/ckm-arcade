@@ -1,0 +1,11 @@
+Pacman Canvas - CKM Arcade notice
+
+Source: https://github.com/platzhersh/pacman-canvas
+Version: 6c42e3c
+License: CC0-1.0 (see LICENSE.md)
+
+Changes made for CKM Arcade (game.ckmkh.com):
+- Renamed index.htm to index.html and kept only runtime assets.
+- Removed Google Analytics, Google AdSense, AppsFuel verification, manifest/cache links and external credit links.
+- Replaced the PHP highscore endpoint (data/db-handler.php, not available on static hosting) with browser localStorage.
+- Added the shared CKM Arcade back-link script.

@@ -1,0 +1,184 @@
+{
+  "BLOCKS": {
+    "EVENTS": "Ereignisse",
+    "CONDITIONS": "Bedingungen",
+    "ACTIONS": "Aktionen",
+    "POSITIONS": "Positionen",
+    "VALUES": "Werte",
+    "ADVANCED": "Fortgeschritten",
+    "MY_ACTIONS": "Meine Aktionen",
+    "WHEN_HAVE_BALL": "Wenn ich den Ball habe %1 %2",
+    "WHEN_TEAMMATE_HAS_BALL": "Wenn jemand aus deinem Team den Ball hat %1 %2",
+    "WHEN_OPPONENT_HAS_BALL": "Wenn jemand aus dem gegnerischen Team den Ball hat %1 %2",
+    "WHEN_NOONE_HAS_BALL": "Wenn niemand den Ball hat %1 %2",
+    "CUSTOM_IF": "wenn %1 dann %2 sonst %3",
+    "I_AM_CLOSEST_TO": "Ich bin am nächsten zu %1",
+    "ROLE_AND_SIDE": "%1 ist %2 auf der %3 Seite %4",
+    "ATTACKER": "Angreifer*in",
+    "DEFENDER": "Verteidiger*in",
+    "ALL": "alle",
+    "RIGHT": "rechts",
+    "LEFT": "links",
+    "PLACE_COL_LINE": "%1 ist in Spalte %2 und Zeile %3 %4",
+    "ENERGY_OF": "Energie von %1",
+    "DISTANCE_BETWEEN": "Entfernung zwischen %1 und %2",
+    "SHOOT_TO": "schieße in Richtung %1",
+    "GO_TO": "laufe zu %1",
+    "SPRINT_TO": "sprinte zu %1",
+    "CALL_FOR_BALL": "rufe nach dem Ball %1",
+    "PLAYER": "%1 %2 Funktion %3 Seite %4 %5 %6 %7",
+    "TEAMMATE": "Teamkolleg*in",
+    "OPPONENT": "Gegner*in",
+    "NEAR": "in der Nähe",
+    "FAR": "weit entfernt von",
+    "MYSELF": "mir selbst %1",
+    "BALL": "Ball %1",
+    "OPPONENTS_GOAL": "gegnerisches Tor",
+    "OUR_GOAL": "unser Tor",
+    "MY_TARGET_POSITION": "meine Zielposition %1",
+    "MIDDLE_BETWEEN": "mittig zwischen %1 und %2",
+    "ELAPSED_TIME": "verstrichene Zeit %1",
+    "LEADING_TEAM": "%1 führt %2",
+    "LEADING_TEAM_OWN": "unser Team",
+    "LEADING_TEAM_OPP": "das gegnerische Team",
+    "LEADING_TEAM_NONE": "niemand",
+    "PROCEDURES_DEFNORETURN_TITLE": "Definiere",
+    "PROCEDURES_DEFNORETURN_PROCEDURE": "neue Aktion",
+    "UNNAMED_KEY": "neue Aktion",
+    "LOGIC_OPERATION_TOOLTIP_AND": "",
+    "LOGIC_OPERATION_TOOLTIP_OR": "",
+    "LOGIC_NEGATE_TOOLTIP": "",
+    "MATH_ARITHMETIC_TOOLTIP_ADD": "",
+  	"MATH_ARITHMETIC_TOOLTIP_MINUS": "",
+  	"MATH_ARITHMETIC_TOOLTIP_MULTIPLY": "",
+	  "MATH_ARITHMETIC_TOOLTIP_DIVIDE": "",
+  	"MATH_ARITHMETIC_TOOLTIP_POWER": "",
+    "PROCEDURES_DEFNORETURN_TOOLTIP": "",
+    "PROCEDURES_CALLNORETURN_TOOLTIP": ""
+  },
+  "GLOBAL": {
+    "OK": "OK",
+    "CANCEL": "Abbrechen",
+    "ERROR": "Fehler",
+    "WARNING": "Warnung",
+    "SORRY": "Entschuldigung..."
+  },
+  "UPDATE": {
+    "MESSAGE": "Eine neue Version ist verfügbar!<br><br>Möchtest du diese herunterladen?"
+  },
+  "HOME": {
+    "MOTTO": "Spielend Programmieren lernen mit Fußball!",
+    "BUTTON_PLAY_OFFLINE": "Gegen den Computer spielen",
+    "BUTTON_PLAY_ONLINE": "Online spielen!",
+    "BUTTON_HOW_TO": "Wie spielen wir?",
+    "BUTTON_ABOUT": "Mehr erfahren",
+    "CONNECTION_WARNING": "Du musst mit dem Internet verbunden sein, um online zu spielen!",
+    "STRONG_ENOUGH_WARNING": "Du musst erst mindestens 3 Computer-Teams besiegen, bevor du online spielen kannst!"
+  },
+  "HOW_TO": {
+    "TITLE": "Wie spielen wir?",
+    "GOAL": "SuperCodingBall ist ein Fußballspiel, bei dem alle Spieler*innen erst einmal dumm sind und du ihnen genau sagen musst, was sie tun sollen!",
+    "RULES": "Die Regeln des Spiels sind sehr einfach: <ul> <li> Der Ball darf nicht aus dem Spielfeld gelangen </li><li> Es gibt kein Abseits </li> <li> Die Energie einer Spieler*in beginnt bei 100 und nimmt durch Sprinten oder Schubsen ab</li><li>Eine Spieler*in ohne Energie fällt um und verliert den Ball! </li> </ul>",
+    "BLOCK": "Um deine Strategie festzulegen, sagst du deinen Spieler*innen <strong> jederzeit </strong>, welche Aktion sie ausführen sollen.<br>Zum Beispiel, wenn du möchtest, dass deine Spieler*innen sofort auf das Tor schießen, sobald sie den Ball haben, musst du wählen: <br>",
+    "PARAMETER": "Du kannst die Parameter einiger Blöcke ändern.<br>Zum Beispiel kannst du durch Ändern des rosa Blocks oben deinen Spieler*innen sagen, dass sie den Ball sofort an die nächstgelegenen Teamkolleg*in abgeben sollen, sobald sie den Ball haben: <br>",
+    "CONDITION": "Du kannst auch Bedingungen hinzufügen, um deine Strategien zu verbessern!<br>Zum Beispiel kannst du eine der beiden oben genannten Aktionen auswählen, abhängig von der Entfernung zum gegnerischen Tor: <br>",
+    "DISCOVER": "Jetzt liegt es an dir zu spielen und den Rest zu entdecken!",
+    "DEMO": "Du kannst auch eine vollständige Strategie analysieren, indem du hier klickst"
+  },
+  "HOW_TO_DEMO": {
+    "TITLE": "Beispielstrategie",
+    "OPP_HAS_BALL": "Wenn eine Gegner*in den Ball hat,\nlaufen alle Spieler*innen zum Ball\num ihn zu bekommen",
+    "OWN_HAS_BALL": "Wenn eine Teamkolleg*in den Ball hat,\ngehen die anderen Spieler*innen zurück zu ihren Positionen\n(vorne für Angreifer*innen,\nhinten für Verteidiger*innen)",
+    "NOONE_HAS_BALL": "Wenn niemand den Ball hat,\nerhält nur die nächstgelegene Spieler*in den Ball.\nDie anderen bleiben an ihren Positionen",
+    "CONDITION_NEAR": "Dafür verwenden wir diese Bedingung",
+    "BALL_MINE": "Wenn eine unserer Spieler*in den Ball hat,\nmöchten wir wissen, ob er sich in der Nähe einer Gegner*in befindet...",
+    "CONDITION_COMPARISON": "Dafür verwenden wir eine Bedingung zum Vergleichen...",
+    "PARAM_DISTANCE": "Die Entfernung zur nächsten Gegner*in...",
+    "PARAM_VALUE": "Und der Wert 50",
+    "TEAMMATE": "Im Falle einer Gefahr spielen wir einen Pass\nder Teamkolleg*in zu, die dem Tor am nächsten ist",
+    "RUN_TOWARDS_GOAL": "Ansonsten laufen wir auf das gegnerische Tor zu"
+  },
+  "ABOUT": {
+    "TITLE": "Mehr erfahren",
+    "IDEA": "Die Idee von SuperCodingBall ist es, dir spielerisch einige Programmierkonzepte (Anweisungen, Parameter, Ereignisse und Bedingungen) nahezubringen \uD83D\uDE05",
+    "SCRATCH": "Wenn es dir gefallen hat und du mehr über Programmierung erfahren möchtest, besuche schnell <a href=\"https://scratch.mit.edu\">Scratch</a>.<br>Es ist eine unglaubliche Website, auf der du deine eigenen Geschichten/Spiele mit Codeblöcken erstellen kannst!",
+    "BLOCKLY": "In SuperCodingBall kannst du dank <a href=\"https://www.blockly.com\">Blockly</a> Blöcke wie in Scratch manipulieren!",
+    "OPENSOURCE": "SuperCodingBall ist ein Open-Source-Projekt. Den <a href=\"https://github.com/Orange-OpenSource/super-coding-ball\">Quellcode findest du auf GitHub</a>.",
+    "LEGAL": "Lies das <a href='/legal'>Impressum</a>, die <a href='/terms'>allgemeinen Nutzungsbedingungen</a> und die <a href='/privacy'>Datenschutzerklärung</a>.",
+    "CONTACT": "Kontakt:"
+  },
+  "LEGAL": {
+    "TITLE": "Legal notice",
+    "OPENSOURCE_TITLE": "Third party software"
+  },
+  "PRIVACY": {
+    "TITLE": "Datenschutzerklärung",
+    "DISABLE_TRACKING": "Anonymes Tracking deaktivieren"
+  },
+  "TERMS": {
+    "TITLE": "Allgemeine Nutzungsbedingungen des SuperCodingBall-Dienstes"
+  },
+  "OFFLINE": {
+    "TITLE": "Gegen den Computer spielen",
+    "STRATEGY": "Strategie des generischen Teams",
+    "STRATEGIES": {
+      "DO-NOTHING": "Sie tun nichts!",
+      "1PLAYER-ONLY": "Nur eine Spieler*in bewegt sich",
+      "ALL-DEFENDERS": "Alle Spieler*innen in der Verteidigung",
+      "DEFENDERS-PASS-TO-ATTACKERS": "Verteidiger*innen abfangen und an Angreifer*innen weiterleiten",
+      "ONLY-PASSES": "Sie spielen nur Pässe und schießen",
+      "3ATTACKERS": "3 Angreifer*innen",
+      "COLUMN": "Alle Spieler*innen in der mittleren Spalte",
+      "SPRINTERS": "Sie sprinten, um den Ball zu bekommen"
+    }
+  },
+  "ONLINE": {
+    "TITLE": "Online spielen",
+    "CONNECT_GUEST": "Als Gast verbinden",
+    "GUEST_WARNING": "Wenn du dich als Gast verbindest, kannst du wie die anderen spielen, aber du hast kein Profilbild.<br><br>Du kannst dein Konto nicht auf einem anderen Gerät finden, und wenn du dich ausloggst, geht dein Ranking verloren!",
+    "CONNECT_WITH_FACEBOOK": "Mit Facebook verbinden",
+    "CONNECT_WITH_GOOGLE": "Mit Google verbinden",
+    "PERSONAL_RANK": "Dein aktuelles Ranking:",
+    "RANKING": "Ranking der letzten 15 Tage",
+    "OPP_POINTS": "pkt",
+    "RANKING_POPUP": {
+      "TITLE": "Informationen zum Ranking",
+      "CONTENT": "Das Ranking zeigt die in den letzten 15 Tagen verbundenen Spieler*innen an.<br><br>Jeden Tag kannst du gegen jede Gegner*in spielen und folgende Punkte erzielen:<br>{{won}} 2 Punkte für einen Sieg,<br>{{draw}} 1 Punkt für ein Unentschieden,<br>{{lost}} 0 Punkte für eine Niederlage.<br><br>(Du kannst Spiele wiederholen, um deine Punktzahl zu verbessern)<br><br>Wenn du ein Spiel aufgibst wird es als verloren gewertet!"
+    },
+    "REPLAY": {
+      "HEADER": "Du hast dieses Spiel heute bereits gespielt ",
+      "LOST": "(du hast verloren).",
+      "DRAW": "(unentschieden).",
+      "WON": "(du hast gewonnen).",
+      "IMPROVE": "Möchtest du versuchen, deine Punktzahl zu verbessern?",
+      "RISK": "Nimmst du das Risiko in Kauf, noch einmal zu spielen?"
+    },
+    "DISCONNECT_GUEST": "Wenn du dich ausloggst, verlierst du deinen Gastzugang!",
+    "DISCONNECT_OTHER": "Melde dich ab, wenn du ein anderes Konto verwenden möchtest.",
+    "NICKNAME_LIMIT": "maximal 20 Zeichen",
+    "CHANGE_NICKNAME": "Ändere meinen Benutzernamen",
+    "DISCONNECT_ACCOUNT": "Abmelden",
+    "SYNC_TEXT": "Deine Blöcke werden automatisch exportiert, sobald du ein Online-Spiel startest.",
+    "DOWNLOAD_TEXT": "Wenn du deine Blöcke importieren möchtest (z. B. wenn du deine Strategie auf einem anderen Gerät geändert hast), klicke hier:",
+    "DELETE_ACCOUNT": "Mein Konto dauerhaft löschen",
+    "DELETE_MODAL": "Bist du sicher, dass du dein Konto löschen möchtest?"
+  },
+  "BLOCKLY": {
+    "FIELD_POPUP": {
+      "TITLE": "Spielfeldübersicht mit Zielposition aller Spieler*in"
+    },
+    "DELETE_WARNING": "Möchtest du wirklich alle deine Blöcke löschen?",
+    "SELF_DEFINED_ACTION": "Du kannst <strong>{{value}}</strong> nicht in eine eigene Definition einfügen!"
+  },
+  "GAME": {
+    "MIN": "min",
+    "STOP_MODAL": "Möchtest du dieses Spiel beenden?",
+    "KICK_OFF": "Los geht's!",
+    "CLICK_ANYWHERE": "(klicke irgendwo hin)",
+    "HALF_TIME": "Halbzeit",
+    "GOAL": "Tor!",
+    "YOU_WON": "Du hast gewonnen!",
+    "DRAW": "Unentschieden!",
+    "YOU_LOST": "Du hast verloren\u00A0\uD83D\uDE2C"
+  }
+}

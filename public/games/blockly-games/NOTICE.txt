@@ -1,0 +1,14 @@
+Blockly Games (English offline package) - CKM Arcade notice
+
+Source: https://github.com/google/blockly-games (offline branch, generated/blockly-games-en.zip)
+Version: offline package downloaded 2026-12-29
+License: Apache-2.0 (see LICENSE)
+
+Changes made for CKM Arcade (game.ckmkh.com):
+- Removed dead root-absolute /common/storage.js script tags (App Engine only; absent from the offline package).
+- Removed Google Analytics and external links from en/about.html.
+- Neutralised the Google Analytics loader bundled into each game's generated compressed.js.
+- Patched en/common/boot.js to load the shared back-link script after each game bundle builds its DOM (Blockly replaces the body contents on startup).
+- Added the shared CKM Arcade back-link script to the English pages; the script is guarded so the HTML include plus boot.js cannot mount two back links.
+- Raised the back link on Blockly Games pages so it clears the bottom-left slider, Documentation button and Pond status table.
+- Allowed same-origin framing for en/pond/docs.html in _headers (X-Frame-Options: SAMEORIGIN, CSP frame-ancestors 'self') so the Pond Documentation panel loads.

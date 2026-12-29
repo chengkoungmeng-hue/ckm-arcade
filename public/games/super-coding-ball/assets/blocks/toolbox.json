@@ -1,0 +1,332 @@
+{
+  "kind": "categoryToolbox",
+  "contents": [
+    {
+      "kind": "category",
+      "categorystyle": "event_category",
+      "cssConfig": {
+        "icon": "customIcon customIconEvent"
+      },
+      "contents": [
+        {
+          "kind": "label",
+          "text": "%{BKY_EVENTS}"
+        },
+        {
+          "kind": "block",
+          "type": "event_ball_mine"
+        },
+        {
+          "kind": "block",
+          "type": "event_ball_teammate"
+        },
+        {
+          "kind": "block",
+          "type": "event_ball_opponent"
+        },
+        {
+          "kind": "block",
+          "type": "event_ball_none"
+        }
+      ]
+    },
+    {
+      "kind": "category",
+      "categorystyle": "condition_category",
+      "cssconfig": {
+        "icon": "customIcon customIconCondition"
+      },
+      "contents": [
+        {
+          "kind": "label",
+          "text": "%{BKY_CONDITIONS}"
+        },
+        {
+          "kind": "block",
+          "type": "custom_if"
+        },
+        {
+          "kind": "block",
+          "type": "closest",
+          "inputs": {
+            "NAME": {
+              "shadow": {
+                "type": "ball"
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "custom_compare",
+          "inputs": {
+            "LEFT": {
+              "!README!": "If we use distance as shadow here, we couln't modify it",
+              "block": {
+                "type": "distance",
+                "inputs": {
+                  "FROM": {
+                    "shadow": {
+                      "type": "myself"
+                    }
+                  },
+                  "TO": {
+                    "shadow": {
+                      "type": "goal",
+                      "fields": {
+                        "GOAL_TYPE": "GOAL_OPP"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "RIGHT": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 50
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "role_and_side",
+          "inputs": {
+            "PLAYER": {
+              "shadow": {
+                "type": "myself"
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "place",
+          "inputs": {
+            "ITEM": {
+              "shadow": {
+                "type": "myself"
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "leading_team"
+        }
+      ]
+    },
+    {
+      "kind": "category",
+      "categorystyle": "action_category",
+      "cssConfig": {
+        "icon": "customIcon customIconAction"
+      },
+      "contents": [
+        {
+          "kind": "label",
+          "text": "%{BKY_ACTIONS}"
+        },
+        {
+          "kind": "block",
+          "type": "move",
+          "inputs": {
+            "NAME": {
+              "shadow": {
+                "type": "goal",
+                "fields": {
+                  "GOAL_TYPE": "GOAL_OPP"
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "sprint",
+          "inputs": {
+            "NAME": {
+              "shadow": {
+                "type": "goal",
+                "fields": {
+                  "GOAL_TYPE": "GOAL_OPP"
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "shoot",
+          "inputs": {
+            "NAME": {
+              "shadow": {
+                "type": "goal",
+                "fields": {
+                  "GOAL_TYPE": "GOAL_OPP"
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "call_for_ball"
+        }
+      ]
+    },
+    {
+      "kind": "category",
+      "categorystyle": "position_category",
+      "cssConfig": {
+        "icon": "customIcon customIconPosition"
+      },
+      "contents": [
+        {
+          "kind": "label",
+          "text": "%{BKY_POSITIONS}"
+        },
+        {
+          "kind": "block",
+          "type": "player",
+          "inputs": {
+            "PLAYER_POS_REF": {
+              "shadow": {
+                "type": "myself"
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "myself"
+        },
+        {
+          "kind": "block",
+          "type": "ball"
+        },
+        {
+          "kind": "block",
+          "type": "goal"
+        },
+        {
+          "kind": "block",
+          "type": "grid"
+        },
+        {
+          "kind": "block",
+          "type": "position"
+        },
+        {
+          "kind": "block",
+          "type": "middle",
+          "inputs": {
+            "POS1": {
+              "shadow": {
+                "type": "ball"
+              }
+            },
+            "POS2": {
+              "shadow": {
+                "type": "goal",
+                "fields": {
+                  "GOAL_TYPE": "GOAL_OWN"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "kind": "category",
+      "categorystyle": "value_category",
+      "cssconfig": {
+        "icon": "customIcon customIconValue"
+      },
+      "contents": [
+        {
+          "kind": "label",
+          "text": "%{BKY_VALUES}"
+        },
+        {
+          "kind": "block",
+          "type": "distance",
+          "inputs": {
+            "FROM": {
+              "shadow": {
+                "type": "myself"
+              }
+            },
+            "TO": {
+              "shadow": {
+                "type": "goal",
+                "fields": {
+                  "GOAL_TYPE": "GOAL_OPP"
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "energy",
+          "inputs": {
+            "NAME": {
+              "shadow": {
+                "type": "myself"
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "elapsed_time"
+        }
+      ]
+    },
+    {
+      "kind": "category",
+      "categorystyle": "advanced_category",
+      "cssconfig": {
+        "icon": "customIcon customIconAdvanced"
+      },
+      "contents": [
+        {
+          "kind": "label",
+          "text": "%{BKY_ADVANCED}"
+        },
+        {
+          "kind": "block",
+          "type": "logic_operation"
+        },
+        {
+          "kind": "block",
+          "type": "logic_negate"
+        },
+        {
+          "kind": "block",
+          "type": "math_arithmetic",
+          "inputs": {
+            "B": {
+              "shadow": {
+                "type": "math_number"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "kind": "category",
+      "categorystyle": "my_actions_category",
+      "custom": "PROCEDURE",
+      "cssConfig": {
+        "icon": "customIcon customIconMyActions"
+      }
+    }
+  ]
+}

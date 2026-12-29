@@ -1,0 +1,11 @@
+2048 - CKM Arcade notice
+
+Source: https://github.com/gabrielecirulli/2048
+Version: 478b6ec
+License: MIT (see LICENSE.txt)
+
+Changes made for CKM Arcade (game.ckmkh.com):
+- Removed external promotional links and the official-site note from index.html.
+- Rendered the original credits as plain text.
+- Namespaced localStorage keys (arcade.2048.bestScore / arcade.2048.gameState) to avoid collisions with other games on the same origin.
+- Added the shared CKM Arcade back-link script.

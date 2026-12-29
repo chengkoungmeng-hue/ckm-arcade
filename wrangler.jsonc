@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ckm-wordcore",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-22",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ckm-wordcore-leaderboard",
+      "database_id": "b9eeaa1c-3a8a-4756-9f80-44a81587f685",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "game.ckmkh.com",
+      "custom_domain": true
+    }
+  ]
+}

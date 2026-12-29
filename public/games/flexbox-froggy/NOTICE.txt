@@ -1,0 +1,13 @@
+Flexbox Froggy - CKM Arcade notice
+
+Source: https://github.com/thomaspark/flexboxfroggy (gh-pages branch)
+Version: fe75476
+License: MIT (see LICENSE)
+
+Changes made for CKM Arcade (game.ckmkh.com):
+- Removed Google Analytics, BuySellAds, Twitter and Facebook widgets, the share/promo block and external links.
+- Removed the Google Fonts stylesheet; system fallback fonts are used.
+- Removed the Code.org Hour of Code tracking pixels embedded in the level instructions.
+- Copied animate.css and jQuery from the repository node_modules into vendor/.
+- Prefixed localStorage keys with arcade.flexbox-froggy. so progress cannot collide with sibling games on the same origin.
+- Linked the sibling Grid Garden game locally; added the shared CKM Arcade back-link script.

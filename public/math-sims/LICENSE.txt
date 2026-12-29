@@ -1,0 +1,27 @@
+CKM ORIGINAL LICENSE
+
+Copyright (c) 2026 CKM (ckmkh.com). All rights reserved.
+
+CKM Math Lab is proprietary software and copyrighted content owned by
+CKM. It is not open source.
+
+Limited permission to use
+CKM grants you a personal, non-exclusive, non-transferable, revocable
+license to access and use CKM Math Lab on websites owned and operated by
+CKM, including ckmkh.com and its subdomains (for example
+https://game.ckmkh.com), at home or in a classroom. Teachers may project
+the labs in class and use the answer key with their students. You may
+share a link to the lab with other players and teachers.
+
+Restrictions
+Without prior written permission from CKM, you may not copy, modify,
+adapt, translate, reverse engineer, decompile, distribute, publish,
+sublicense, sell, rent, host or create derivative works from the lab,
+its source code or its assets, or use them for any commercial purpose.
+You may not remove or alter this license, NOTICE.txt or the site
+credits.
+
+Third-party components
+Self-hosted font software is listed in NOTICE.txt and remains licensed
+under the SIL Open Font License 1.1. Other third-party components, if
+any, remain under their own licenses.

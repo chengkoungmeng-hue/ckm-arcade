@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CKM Arcade - Play. Build. Learn.</title>
+  <meta name="description" content="CKM Arcade: browser games with no ads, no sign-ups, no tracking. Coding, English, Khmer, AI, strategy, physics and arcade games.">
+  <meta name="theme-color" content="#070d1f">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" href="/assets/fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/arcade.css">
+  <script type="module" src="/js/arcade.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#games">Skip to games</a>
+
+  <header class="arcade-top">
+    <a class="brand" href="/" aria-label="CKM Arcade home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
+          <rect x="4" y="6" width="32" height="24" rx="6" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M14 34h12M20 30v4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M12 16h6v4h-6zM22 16h6v4h-6z" fill="currentColor"/>
+          <path d="M13 24h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">CKM ARCADE</span>
+        <span class="brand-sub">GAME ZONE</span>
+      </span>
+    </a>
+    <nav class="top-nav" aria-label="Site">
+      <a class="top-link" href="/math-sims/">Math Lab</a>
+    </nav>
+  </header>
+
+  <main class="arcade-main">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow">GAME ZONE · game.ckmkh.com</p>
+        <h1 id="heroTitle">PLAY. BUILD. LEARN.</h1>
+        <p class="hero-lead"><strong>No ads. No sign-ups. No tracking.</strong> Just pick a game and go.</p>
+      </div>
+      <div class="hero-side">
+        <div class="hero-actions">
+          <a class="btn btn-primary" id="continueBtn" href="/wordcore/" hidden>
+            <span class="btn-label">Continue</span>
+            <span class="btn-detail" id="continueTitle"></span>
+          </a>
+          <button class="btn btn-ghost" id="randomBtn" type="button">Random game</button>
+        </div>
+        <p class="hero-stat"><strong id="gameCount">0</strong> <span>games</span></p>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Game filters">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+          <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="m13 13 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Search games..." aria-label="Search games">
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Categories"></div>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+    </section>
+
+    <section id="games" aria-label="Games">
+      <div class="game-grid" id="grid"></div>
+      <div class="empty-state" id="empty" hidden>
+        <p>No games match this filter yet. Try another category or clear the search.</p>
+        <button class="btn btn-ghost" id="resetFilters" type="button">Show all games</button>
+      </div>
+    </section>
+
+    <section class="credits" id="credits" aria-labelledby="creditsTitle">
+      <div class="section-head">
+        <h2 id="creditsTitle">Credits &amp; licenses</h2>
+        <p>Open-source games are self-hosted here with ads and trackers removed; CKM original games are marked CKM original. Each game keeps its own license and NOTICE file.</p>
+      </div>
+      <ul class="credits-list" id="creditsList"></ul>
+    </section>
+  </main>
+
+  <footer class="arcade-foot">
+    <p>CKM Arcade · game.ckmkh.com · No ads, no sign-in. Progress is saved in this browser only. · <a href="https://github.com/chengkoungmeng-hue/ckm-arcade" target="_blank" rel="noopener noreferrer">Source on GitHub</a></p>
+  </footer>
+
+  <noscript>
+    <p class="noscript">CKM Arcade needs JavaScript to show the game list. You can still open <a href="/wordcore/">WORDCORE</a>.</p>
+  </noscript>
+</body>
+</html>

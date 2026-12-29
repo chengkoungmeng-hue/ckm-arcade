@@ -1,0 +1,4 @@
+/* CKM Arcade: scale the fixed 944px desktop layout down on narrower desktop windows. */
+body {
+  zoom: min(1, calc((100vw - 16px) / 1020px));
+}

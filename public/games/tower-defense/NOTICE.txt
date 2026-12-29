@@ -1,0 +1,10 @@
+HTML5 Tower Defense - CKM Arcade notice
+
+Source: https://github.com/oldj/html5-tower-defense
+Version: build/td-pkg-en-min.js from the repository build directory
+License: MIT (see LICENSE.md)
+
+Changes made for CKM Arcade (game.ckmkh.com):
+- Wrote an English index.html wrapper around the existing English build (td-pkg-en-min.js) with a local favicon and the shared CKM Arcade back-link script.
+- Rendered external credit links as plain text and removed the unused Chinese bundle and source maps.
+- Added the shared CKM Arcade back-link script; game code is unchanged.
